@@ -24,6 +24,7 @@ FAQ=[
  ('Do I need After Effects or Remotion?','No. The skill has its own small timeline and renders with a Chromium browser and ffmpeg.'),
  ('Can it make realistic footage of people or places?','No. It draws and edits. Bring your own footage, or make clips with a video model and edit them here.'),
 ]
+FONT='data:font/woff2;base64,'+__import__('base64').b64encode(open('fonts/archivo.woff2','rb').read()).decode()
 def e(s): return html.escape(s,quote=True)
 def clip(f,label='Play'):
     r=' style="--r:9/16"' if f[0]=='sky-pinball' else ''
@@ -60,12 +61,12 @@ def page(path,title,desc,body,ld,js=''):
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{BASE}media/social.png">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>{src('style.css')}</style>
+{'<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>' if path else ''}
+<style>{src('style.css').replace('FONT',FONT if not path else '/fonts/archivo.woff2')}</style>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>
 </head>
 <body>
-{'<div class="top">' if path else ''}<header class="bar"{'' if path else ' style="background:var(--sun)"'}><a class="name" href="/">{MARK}Awesome Video</a>{nav}<a href="{REPO}">GitHub</a></header>{'</div>' if path else ''}
+{'<div class="top">' if path else ''}<header class="hdr"{'' if path else ' style="background:var(--sun)"'}><a class="name" href="/">{MARK}Awesome Video</a>{nav}<a href="{REPO}">GitHub</a></header>{'</div>' if path else ''}
 <main{' class="page"' if path else ''}>
 {body}
 </main>
@@ -78,6 +79,7 @@ def page(path,title,desc,body,ld,js=''):
 SITE={'@type':'WebSite','@id':BASE+'#site','url':BASE,'name':'Awesome Video','description':'A free video skill for Claude Code'}
 APP={'@type':'SoftwareApplication','name':'Awesome Video','alternateName':'awesome-video-skills','applicationCategory':'MultimediaApplication','operatingSystem':'macOS, Linux','description':'A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.','url':BASE,'downloadUrl':REPO,'license':'https://opensource.org/licenses/MIT','softwareVersion':'1.1.0','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
 CMD=cmd('npx skills add awesome-video-skills/awesome-video-skills')
+FILM,FJS=src('film.html').split('<!--js-->')
 SCENES=[('Dot',0,2.5,'#0e1036','#fff',"""// a real fall: less height after each bounce
 const hits = [.5, 1, 1.36, 1.6], tops = [470, 200, 84, 26];
 
@@ -131,7 +133,7 @@ page('','Awesome Video: a video skill for Claude Code','Make videos with Claude.
 <div class="open"><div><h1>Make videos with Claude</h1>
 <p>Awesome Video is a free video skill for Claude Code. Ask for a launch film, an explainer or a short, and get a finished MP4 with voice, music and sound.</p>
 {CMD}</div>
-<div class="film"><iframe id="film" src="/play/" title="One dot, a 30 second film drawn live in your browser" tabindex="-1"></iframe></div></div>
+<div class="film" role="img" aria-label="One dot, a 30 second film drawn live in your browser">{FILM}</div></div>
 <div class="time"><button class="play" type="button">Play</button><div class="clips">{''.join(f'<button type="button" data-at="{x[1]}" style="--d:{x[2]};--c:{x[3]};--i:{x[4]}" aria-label="{x[0]}">{x[0]}</button>' for x in SCENES)}<i class="head"></i></div></div>
 </div>
 <div class="draws"><div><h2>That is not a video file</h2><p>Your browser is drawing it now, from code that Claude wrote. This is part of the scene on screen. When you want an MP4, the skill photographs every frame and adds the sound.</p><p><a href="{REPO}/tree/main/examples/one-dot">Read the whole film</a></p></div>
@@ -154,7 +156,7 @@ page('','Awesome Video: a video skill for Claude Code','Make videos with Claude.
 0:10.6  small text  "script" is 26px; the minimum at this size is 28px</code></pre></section>
 <section class="plain"><h2>Questions</h2>
 <dl class="faq">{''.join(f'<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>' for q,a in FAQ)}</dl></section>
-''',[SITE,APP,vobj(FILMS[0]),{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ]}],f'<script type="application/json" id="bits">{BITS}</script><script>{src("home.js")}</script>')
+''',[SITE,APP,vobj(FILMS[0]),{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ]}],f'<script type="application/json" id="bits">{BITS}</script><script>{FJS}</script><script>{src("home.js")}</script>')
 page('install/','Install the video skill for Claude Code | Awesome Video','Install Awesome Video in Claude Code with one command, check the requirements, and make your first video with Claude.',f'''
 <h1>Install the video skill for Claude Code</h1>
 <p class="lead">One command adds it. There is no account, no API key and no watermark.</p>

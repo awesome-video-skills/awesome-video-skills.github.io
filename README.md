@@ -4,5 +4,5 @@ The website for [Awesome Video](https://github.com/awesome-video-skills/awesome-
 
 Edit `build.py` or the files in `src/`, then run `python3 build.py`. GitHub Pages serves `docs/`.
 
-- `src/film.sh ../awesome-video-skills/examples/one-dot` packs the live film on the home page.
-- `src/fonts.sh FONT_FOLDER` makes the small web fonts. Archivo and Martian Mono are used under the SIL Open Font License; see `docs/fonts/`.
+- `src/film.sh ../awesome-video-skills/examples/one-dot` packs the live film into `src/film.html`, which `build.py` puts in the home page.
+- `src/fonts.sh FONT_FOLDER` makes the small web fonts. Archivo is used under the SIL Open Font License; see `docs/fonts/`.

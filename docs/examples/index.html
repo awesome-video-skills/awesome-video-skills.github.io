@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://awesome-video-skills.github.io/media/social.png">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
-:root{--navy:#0e1036;--blue:#2338e0;--sun:#ffc531;--coral:#ff6548;--mono:ui-monospace,Menlo,Consolas,monospace;--pad:clamp(1.1rem,4vw,3.5rem)}
+:root{--navy:#0e1036;--blue:#2338e0;--sun:#ffc531;--coral:#ff6548;--ivory:#fff3dc;--mono:ui-monospace,Menlo,Consolas,monospace;--pad:clamp(1.1rem,4vw,3.5rem)}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--navy);font:450 1.0625rem/1.55 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
@@ -35,11 +35,11 @@ h2{font-size:clamp(1.9rem,3.6vw,3.3rem);line-height:.98}
 h3{font-size:1.35rem;line-height:1.1;font-stretch:110%;letter-spacing:-.02em}
 p{margin:0 0 1rem;max-width:62ch}
 button{font:inherit;color:inherit;cursor:pointer}
-.bar{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center;padding:1rem var(--pad)}
-.bar a{text-decoration:none;font-weight:600;padding:.3rem 0}
-.bar a:hover,.bar a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+.hdr{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center;padding:1rem var(--pad)}
+.hdr a{text-decoration:none;font-weight:600;padding:.3rem 0}
+.hdr a:hover,.hdr a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
 .name{display:flex;gap:.6rem;align-items:center;margin-right:auto}.name svg{height:1.5rem;width:auto}
-.top{background:var(--sun)}
+.top{background:var(--sun);overflow:clip}
 .open{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,16fr);gap:clamp(1.5rem,3vw,3rem);align-items:center;padding:clamp(1rem,3vh,2.5rem) var(--pad) clamp(1.2rem,3vh,2rem)}
 .open p{font-size:1.2rem;margin:1.3rem 0}
 .page .cmd{margin-bottom:1.6rem}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cmd button{border:0;background:var(--blue);color:#fff;padding:0 1.15rem;font-weight:700}
 .cmd button:hover{background:var(--coral);color:var(--navy)}
 .film{position:relative;aspect-ratio:16/9;background:var(--navy);overflow:hidden}
-.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film{contain:strict}#stage{position:absolute;left:0;top:0;transform-origin:0 0;color:#fff3dc;font-weight:400;line-height:normal}#stage .cam{position:absolute;inset:0;transform-origin:50% 50%}#stage *{margin:0}
 .time{position:relative;display:flex;gap:3px;margin:0 var(--pad);padding-bottom:1.4rem}
 .play{flex:none;width:4.6rem;border:0;background:var(--navy);color:#fff;font-weight:700}
 .play:hover{background:var(--blue)}
@@ -87,13 +87,13 @@ section.plain{padding:clamp(3rem,7vw,6rem) var(--pad)}
 th,td{text-align:left;vertical-align:top;padding:.85rem 1rem .85rem 0;border-top:2px solid var(--navy)}th{border:0}
 footer{background:var(--navy);color:#fff;padding:2.2rem var(--pad);display:flex;flex-wrap:wrap;gap:.5rem 2rem}footer p{margin:0 auto 0 0}
 @media(max-width:58rem){.open,.draws{grid-template-columns:1fr}.films{display:block}.card{margin-bottom:2.2rem}.film{margin:0 calc(var(--pad)*-1)}.time{margin:0;gap:2px}.clips{gap:2px}.clips button{font-size:0;height:2.8rem}.tall{max-width:20rem}}
-@media(max-width:34rem){.bar{gap:.1rem 1.1rem}.name{flex:1 0 100%}}
+@media(max-width:34rem){.cmd code{font-size:.66rem;padding:.95rem .8rem}.cmd button{padding:0 .9rem}.hdr{gap:.1rem 1.1rem}.name{flex:1 0 100%}}
 .cmd span{display:inline-block}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://awesome-video-skills.github.io/examples/", "url": "https://awesome-video-skills.github.io/examples/", "name": "Videos made with Claude Code: five examples with source | Awesome Video", "description": "Five videos made with Claude Code and the Awesome Video skill: a launch film, two explainers, a data story and a vertical short. Each has its full source.", "isPartOf": {"@id": "https://awesome-video-skills.github.io/#site"}}, {"@type": "WebSite", "@id": "https://awesome-video-skills.github.io/#site", "url": "https://awesome-video-skills.github.io/", "name": "Awesome Video", "description": "A free video skill for Claude Code"}, {"@type": "VideoObject", "name": "Launch film, made with the Awesome Video skill for Claude Code", "description": "One day, from dawn to dusk, while a single video gets made. A request is typed, a button is pressed, and everything after that is the answer. It took several rounds of review. The coffee app in it is invented and the photographs are CC0.", "thumbnailUrl": "https://awesome-video-skills.github.io/media/awesome-video-launch.webp", "uploadDate": "2026-12-27T12:00:00+05:45", "duration": "PT32S", "contentUrl": "https://awesome-video-skills.github.io/media/awesome-video-launch.mp4"}, {"@type": "VideoObject", "name": "Solar shadow, made with the Awesome Video skill for Claude Code", "description": "The price of solar power, told with a shadow. The length of the shadow is the price of one watt, drawn to scale from Our World in Data (CC BY 4.0). Made from one short prompt.", "thumbnailUrl": "https://awesome-video-skills.github.io/media/solar-shadow.webp", "uploadDate": "2026-12-26T12:00:00+05:45", "duration": "PT30S", "contentUrl": "https://awesome-video-skills.github.io/media/solar-shadow.mp4"}, {"@type": "VideoObject", "name": "Broken tiles, made with the Awesome Video skill for Claude Code", "description": "Why a damaged QR code still scans. The code in the film is real, and a barcode reader reads it straight from the video after the smash. Made from one short prompt.", "thumbnailUrl": "https://awesome-video-skills.github.io/media/broken-tiles.webp", "uploadDate": "2026-12-26T12:00:00+05:45", "duration": "PT37S", "contentUrl": "https://awesome-video-skills.github.io/media/broken-tiles.mp4"}, {"@type": "VideoObject", "name": "One dot, made with the Awesome Video skill for Claude Code", "description": "A dot becomes shapes, a path, mountains and type. It shows the morphs, masks and springs in the engine.", "thumbnailUrl": "https://awesome-video-skills.github.io/media/one-dot.webp", "uploadDate": "2026-12-26T12:00:00+05:45", "duration": "PT30S", "contentUrl": "https://awesome-video-skills.github.io/media/one-dot.mp4"}, {"@type": "VideoObject", "name": "Sky pinball, made with the Awesome Video skill for Claude Code", "description": "Why the sky is blue, as a pinball machine. Made from this prompt: \"make me a 20-ish second vertical video for tiktok that explains why the sky is blue, with a voiceover. make it look really good\".", "thumbnailUrl": "https://awesome-video-skills.github.io/media/sky-pinball.webp", "uploadDate": "2026-12-26T12:00:00+05:45", "duration": "PT22S", "contentUrl": "https://awesome-video-skills.github.io/media/sky-pinball.mp4"}]}</script>
 </head>
 <body>
-<div class="top"><header class="bar"><a class="name" href="/"><svg viewBox="0 0 328 330" aria-hidden="true"><rect x="0" y="0" width="56" height="330" fill="#0e1036"/><rect x="68" y="34" width="56" height="262" fill="#2338e0"/><rect x="136" y="68" width="56" height="194" fill="#0e1036"/><rect x="204" y="102" width="56" height="126" fill="#ff6548"/><rect x="272" y="136" width="56" height="58" fill="#0e1036"/></svg>Awesome Video</a><a href="/install/">Install</a><a href="/examples/" aria-current=page>Examples</a><a href="/how-it-works/">How it works</a><a href="/compare/">Compare</a><a href="https://github.com/awesome-video-skills/awesome-video-skills">GitHub</a></header></div>
+<div class="top"><header class="hdr"><a class="name" href="/"><svg viewBox="0 0 328 330" aria-hidden="true"><rect x="0" y="0" width="56" height="330" fill="#0e1036"/><rect x="68" y="34" width="56" height="262" fill="#2338e0"/><rect x="136" y="68" width="56" height="194" fill="#0e1036"/><rect x="204" y="102" width="56" height="126" fill="#ff6548"/><rect x="272" y="136" width="56" height="58" fill="#0e1036"/></svg>Awesome Video</a><a href="/install/">Install</a><a href="/examples/" aria-current=page>Examples</a><a href="/how-it-works/">How it works</a><a href="/compare/">Compare</a><a href="https://github.com/awesome-video-skills/awesome-video-skills">GitHub</a></header></div>
 <main class="page">
 
 <h1>Videos made with Claude Code</h1>

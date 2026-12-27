@@ -13,5 +13,4 @@ def go(name,out,limits,uni):
     s=subset.Subsetter(o); s.populate(unicodes=subset.parse_unicodes(uni)); s.subset(f)
     f=instancer.instantiateVariableFont(f,limits); f.flavor='woff2'; f.save(out)
 go('Archivo','docs/fonts/archivo.woff2',{'wght':(400,900),'wdth':(62,125)},u)
-go('MartianMono','docs/fonts/mono.woff2',{'wght':(400,700),'wdth':100},'U+0020-007E')
 P
