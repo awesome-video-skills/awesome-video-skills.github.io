@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install the video skill for Claude Code | Awesome Video</title>
+<meta name="description" content="Install Awesome Video in Claude Code with one command, check the requirements, and make your first video with Claude.">
+<link rel="canonical" href="https://awesome-video-skills.github.io/install/">
+<link rel="icon" href="/media/logo.png">
+<meta name="theme-color" content="#1b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Awesome Video">
+<meta property="og:title" content="Install the video skill for Claude Code | Awesome Video">
+<meta property="og:description" content="Install Awesome Video in Claude Code with one command, check the requirements, and make your first video with Claude.">
+<meta property="og:url" content="https://awesome-video-skills.github.io/install/">
+<meta property="og:image" content="https://awesome-video-skills.github.io/media/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The words Awesome Video behind a mountain at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install the video skill for Claude Code | Awesome Video">
+<meta name="twitter:description" content="Install Awesome Video in Claude Code with one command, check the requirements, and make your first video with Claude.">
+<meta name="twitter:image" content="https://awesome-video-skills.github.io/media/social.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://awesome-video-skills.github.io/install/", "url": "https://awesome-video-skills.github.io/install/", "name": "Install the video skill for Claude Code | Awesome Video", "description": "Install Awesome Video in Claude Code with one command, check the requirements, and make your first video with Claude.", "isPartOf": {"@id": "https://awesome-video-skills.github.io/#site"}}, {"@type": "WebSite", "@id": "https://awesome-video-skills.github.io/#site", "url": "https://awesome-video-skills.github.io/", "name": "Awesome Video", "description": "A free video skill for Claude Code"}, {"@type": "SoftwareApplication", "name": "Awesome Video", "alternateName": "awesome-video-skills", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Linux", "description": "A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.", "url": "https://awesome-video-skills.github.io/", "downloadUrl": "https://github.com/awesome-video-skills/awesome-video-skills", "license": "https://opensource.org/licenses/MIT", "softwareVersion": "1.1.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<header class="bar"><a class="name" href="/">Awesome Video</a><nav aria-label="Pages"><a href="/">Home</a><a href="/install/" aria-current=page>Install</a><a href="/examples/">Examples</a><a href="/how-it-works/">How it works</a><a href="/compare/">Compare</a></nav><a class="gh" href="https://github.com/awesome-video-skills/awesome-video-skills">GitHub</a></header>
+<main>
+
+<h1>Install the video skill for Claude Code</h1>
+<p class="lead">One command adds it. There is no account, no API key and no watermark.</p>
+<pre><code>npx skills add awesome-video-skills/awesome-video-skills</code></pre>
+<p>Or use the plugin commands inside Claude Code:</p>
+<pre><code>/plugin marketplace add awesome-video-skills/awesome-video-skills
+/plugin install awesome-video@awesome-video-skills</code></pre>
+<h2>What you need</h2>
+<ul>
+<li><a href="https://nodejs.org">Node 20 or newer</a></li>
+<li><a href="https://ffmpeg.org">ffmpeg</a></li>
+<li>Chrome, Edge, Brave or Chromium</li>
+<li><a href="https://docs.astral.sh/uv/">uv</a>, only if you want narration. The first narration downloads a voice model of about 340 MB.</li>
+</ul>
+<h2>Make your first video</h2>
+<p>Open Claude Code in any folder and ask:</p>
+<ul class="asks"><li>Make a 15 second video that introduces this project. Show me a few still frames before you animate it.</li></ul>
+<p>Claude writes a brief, shows stills, animates them, builds the sound and checks the result. You get an MP4 in the project's build folder.</p>
+<h2>Which computers and agents</h2>
+<p>It is tested on macOS and Linux. Windows should work but has not been tested yet. It is built for Claude Code and uses the open <a href="https://agentskills.io">Agent Skills</a> format. It has also been run in Codex. If something breaks, <a href="https://github.com/awesome-video-skills/awesome-video-skills/issues">open an issue</a>.</p>
+<h2>Use it without an agent</h2>
+<pre><code>git clone https://github.com/awesome-video-skills/awesome-video-skills &amp;&amp; cd awesome-video-skills
+node skills/awesome-video/scripts/new.mjs my-video --format vertical
+node skills/awesome-video/scripts/render.mjs my-video --draft</code></pre>
+
+</main>
+<footer><p>Awesome Video is an independent, MIT licensed project. It is not affiliated with Anthropic.</p><p><a href="https://github.com/awesome-video-skills/awesome-video-skills">Source on GitHub</a> <a href="https://github.com/awesome-video-skills/awesome-video-skills/issues">Report a problem</a> <a href="/llms.txt">llms.txt</a></p></footer>
+</body>
+</html>

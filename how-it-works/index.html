@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Claude makes a video from code | Awesome Video</title>
+<meta name="description" content="How the Awesome Video skill works: a brief, a voice, still frames, motion, sound and a checker. Also what it cannot do.">
+<link rel="canonical" href="https://awesome-video-skills.github.io/how-it-works/">
+<link rel="icon" href="/media/logo.png">
+<meta name="theme-color" content="#1b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Awesome Video">
+<meta property="og:title" content="How Claude makes a video from code | Awesome Video">
+<meta property="og:description" content="How the Awesome Video skill works: a brief, a voice, still frames, motion, sound and a checker. Also what it cannot do.">
+<meta property="og:url" content="https://awesome-video-skills.github.io/how-it-works/">
+<meta property="og:image" content="https://awesome-video-skills.github.io/media/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The words Awesome Video behind a mountain at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Claude makes a video from code | Awesome Video">
+<meta name="twitter:description" content="How the Awesome Video skill works: a brief, a voice, still frames, motion, sound and a checker. Also what it cannot do.">
+<meta name="twitter:image" content="https://awesome-video-skills.github.io/media/social.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://awesome-video-skills.github.io/how-it-works/", "url": "https://awesome-video-skills.github.io/how-it-works/", "name": "How Claude makes a video from code | Awesome Video", "description": "How the Awesome Video skill works: a brief, a voice, still frames, motion, sound and a checker. Also what it cannot do.", "isPartOf": {"@id": "https://awesome-video-skills.github.io/#site"}}, {"@type": "WebSite", "@id": "https://awesome-video-skills.github.io/#site", "url": "https://awesome-video-skills.github.io/", "name": "Awesome Video", "description": "A free video skill for Claude Code"}]}</script>
+</head>
+<body>
+<header class="bar"><a class="name" href="/">Awesome Video</a><nav aria-label="Pages"><a href="/">Home</a><a href="/install/">Install</a><a href="/examples/">Examples</a><a href="/how-it-works/" aria-current=page>How it works</a><a href="/compare/">Compare</a></nav><a class="gh" href="https://github.com/awesome-video-skills/awesome-video-skills">GitHub</a></header>
+<main>
+
+<h1>How Claude makes a video from code</h1>
+<p class="lead">A film is one web page whose picture depends only on the time. A script photographs every frame, and ffmpeg joins them with the sound.</p>
+<ol>
+<li><b>Brief.</b> One sentence the video must say, the proof, and a visual world that suits the subject.</li>
+<li><b>Script and voice.</b> Narration comes first, because it sets the timing.</li>
+<li><b>Still frames.</b> Claude draws the key moments and looks at them before anything moves.</li>
+<li><b>Motion.</b> Scenes, tweens, springs, morphs and a camera, on a single timeline.</li>
+<li><b>Sound.</b> Music and effects are built from marks on that timeline and mixed to -14 LUFS.</li>
+<li><b>Check.</b> The checker measures the film. Claude fixes the faults and looks again.</li>
+</ol>
+<h2>What a scene looks like</h2>
+<pre><code>v.scene('hook', { dur: 2.4 }, s =&gt; {
+  s.tween('h1', { fontStretch: ['62%', '125%'], y: [340, 0] },
+    { dur: .7, ease: 'outExpo', stagger: .07 });
+  s.sfx('thud', .12);
+});</code></pre>
+<h2>What the checker says</h2>
+<pre><code>FAIL  0:01.0  overlap     "frame 0030 of 1029" collides with "this video."
+FAIL  0:32.3  contrast    "Free. MIT licence." has 3.0:1; it needs 4.5:1
+FAIL  0:10.6  small-text  "script" is 26px; the minimum at this size is 28px</code></pre>
+<h2>Limits</h2>
+<ul>
+<li>It draws and edits. It does not generate realistic people or places.</li>
+<li>Rendering takes minutes, not seconds, because every frame is a picture.</li>
+<li>Claude can measure the sound but cannot hear it. Listen once before you post.</li>
+<li>The built-in music is simple. The skill can mix in a licensed track.</li>
+<li>Voices are best in English.</li>
+</ul>
+
+</main>
+<footer><p>Awesome Video is an independent, MIT licensed project. It is not affiliated with Anthropic.</p><p><a href="https://github.com/awesome-video-skills/awesome-video-skills">Source on GitHub</a> <a href="https://github.com/awesome-video-skills/awesome-video-skills/issues">Report a problem</a> <a href="/llms.txt">llms.txt</a></p></footer>
+</body>
+</html>
