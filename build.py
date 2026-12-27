@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the site. Run: python3 build.py"""
-import json, html
+import json, html, os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"docs"))
 BASE='https://awesome-video-skills.github.io/'
 REPO='https://github.com/awesome-video-skills/awesome-video-skills'
 REL=REPO+'/releases/download/'
@@ -69,7 +70,6 @@ def page(path,title,desc,body,ld,hero=''):
 </body>
 </html>
 '''
-    import os
     os.makedirs(path or '.',exist_ok=True); open((path or './')+'index.html','w',encoding='utf8').write(out)
 SITE={'@type':'WebSite','@id':BASE+'#site','url':BASE,'name':'Awesome Video','description':'A free video skill for Claude Code'}
 APP={'@type':'SoftwareApplication','name':'Awesome Video','alternateName':'awesome-video-skills','applicationCategory':'MultimediaApplication','operatingSystem':'macOS, Linux','description':'A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.','url':BASE,'downloadUrl':REPO,'license':'https://opensource.org/licenses/MIT','softwareVersion':'1.1.0','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
