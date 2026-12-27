@@ -12,7 +12,10 @@ Needs Node 20+, ffmpeg and a Chromium browser. Narration also needs uv. Tested o
 - [Install](https://awesome-video-skills.github.io/install/): commands, requirements and a first video
 - [Examples](https://awesome-video-skills.github.io/examples/): five films with full source
 - [How it works](https://awesome-video-skills.github.io/how-it-works/): the method, the engine, the checker and the limits
-- [Compare](https://awesome-video-skills.github.io/compare/): HyperFrames, Remotion, Motion Canvas and Manim
+- [Compare](https://awesome-video-skills.github.io/compare/): HyperFrames, Remotion, Motion Canvas, Manim and Claude Motion
+- [How we made a launch video](https://awesome-video-skills.github.io/examples/launch-video/): brief, beat sheet, code and mistakes to avoid
+- [Turn a CSV into a video](https://awesome-video-skills.github.io/examples/csv-to-video/): a data film, from 51 rows to a narrated MP4
+- [Same prompt, with and without the skill](https://awesome-video-skills.github.io/examples/sky-pinball/): one test, both results
 
 ## Source
 

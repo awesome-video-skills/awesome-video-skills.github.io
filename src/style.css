@@ -65,3 +65,6 @@ footer{background:var(--navy);color:#fff;padding:2.2rem var(--pad);display:flex;
 @media(max-width:58rem){.open,.draws{grid-template-columns:1fr}.films{display:block}.card{margin-bottom:2.2rem}.film{margin:0 calc(var(--pad)*-1)}.time{margin:0;gap:2px}.clips{gap:2px}.clips button{font-size:0;height:2.8rem}.tall{max-width:20rem}}
 @media(max-width:34rem){.cmd code{font-size:.66rem;padding:.95rem .8rem}.cmd button{padding:0 .9rem}.hdr{gap:.1rem 1.1rem}.name{flex:1 0 100%}}
 .cmd span{display:inline-block}
+.watch{display:block;width:100%;height:auto;max-width:60rem;background:var(--navy);margin:0 0 1.5rem}.watch.upright{max-width:22rem}
+.pair{display:flex;flex-wrap:wrap;gap:1.5rem 2rem;margin:1.5rem 0}.pair figure{margin:0;flex:0 1 18rem}.pair video{display:block;width:100%;height:auto;background:var(--navy)}.pair figcaption{margin-top:.7rem;font-weight:650}
+.page blockquote{margin:0 0 1.2rem;padding:1rem 1.2rem;background:var(--sun);max-width:54rem;font-weight:600}.page p code{font:500 .9em var(--mono)}.page table{margin-bottom:1.4rem}
