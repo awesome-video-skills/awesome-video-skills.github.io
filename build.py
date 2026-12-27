@@ -2,6 +2,7 @@
 """Writes the site. Run: python3 build.py"""
 import json, html, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"docs"))
+def src(f): return open("../src/"+f,encoding="utf8").read()
 BASE='https://awesome-video-skills.github.io/'
 REPO='https://github.com/awesome-video-skills/awesome-video-skills'
 REL=REPO+'/releases/download/'
@@ -24,14 +25,16 @@ FAQ=[
  ('Can it make realistic footage of people or places?','No. It draws and edits. Bring your own footage, or make clips with a video model and edit them here.'),
 ]
 def e(s): return html.escape(s,quote=True)
-def video(f,load='none'):
-    s,t=f[0],f[1]; tall=' class="tall"' if s=='sky-pinball' else ''
-    w,h=(540,960) if tall else (1280,720)
-    return f'<video{tall} controls playsinline preload="{load}" width="{w}" height="{h}" poster="/media/{s}.jpg" aria-label="{e(t)}"><source src="/media/{s}.mp4" type="video/mp4"></video>'
+def clip(f,label='Play'):
+    r=' style="--r:9/16"' if f[0]=='sky-pinball' else ''
+    return f'<button class="clip" type="button"{r} data-src="/media/{f[0]}.mp4" aria-label="Play {e(f[1])}"><img src="/media/{f[0]}.webp" alt="" loading="lazy" decoding="async"><span>{label} 0:{f[2]}</span></button>'
+MARK='<svg viewBox="0 0 328 330" aria-hidden="true">'+''.join(f'<rect x="{i*68}" y="{(330-h)//2}" width="56" height="{h}" fill="{c}"/>' for i,(h,c) in enumerate(zip((330,262,194,126,58),('#0e1036','#2338e0','#0e1036','#ff6548','#0e1036'))))+'</svg>'
+ICON="data:image/svg+xml,"+__import__('urllib.parse').parse.quote(MARK.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"',''))
+def cmd(c): return f'<div class="cmd"><code>{e(c).replace("skills add ","skills add <span>")}</span></code><button type="button" data-copy="{e(c)}">Copy</button></div>'
 def vobj(f):
-    return {'@type':'VideoObject','name':f[1]+', made with the Awesome Video skill for Claude Code','description':f[6],'thumbnailUrl':BASE+f'media/{f[0]}.jpg','uploadDate':f[5]+'T12:00:00+05:45','duration':f'PT{f[2]}S','contentUrl':BASE+f'media/{f[0]}.mp4'}
-def page(path,title,desc,body,ld,hero=''):
-    nav=''.join(f'<a href="/{p}"{" aria-current=page" if p==path else ""}>{n}</a>' for p,n in NAV)
+    return {'@type':'VideoObject','name':f[1]+', made with the Awesome Video skill for Claude Code','description':f[6],'thumbnailUrl':BASE+f'media/{f[0]}.webp','uploadDate':f[5]+'T12:00:00+05:45','duration':f'PT{f[2]}S','contentUrl':BASE+f'media/{f[0]}.mp4'}
+def page(path,title,desc,body,ld,js=''):
+    nav=''.join(f'<a href="/{p}"{" aria-current=page" if p==path else ""}>{n}</a>' for p,n in NAV[1:])
     url=BASE+path
     graph=[{'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'isPartOf':{'@id':BASE+'#site'}}]+ld
     out=f'''<!doctype html>
@@ -42,8 +45,8 @@ def page(path,title,desc,body,ld,hero=''):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/media/logo.png">
-<meta name="theme-color" content="#1b1220">
+<link rel="icon" href="{ICON}">
+<meta name="theme-color" content="#ffc531">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awesome Video">
 <meta property="og:title" content="{e(title)}">
@@ -57,51 +60,101 @@ def page(path,title,desc,body,ld,hero=''):
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{BASE}media/social.png">
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>{src('style.css')}</style>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="bar"><a class="name" href="/">Awesome Video</a><nav aria-label="Pages">{nav}</nav><a class="gh" href="{REPO}">GitHub</a></header>
-{hero}<main>
+{'<div class="top">' if path else ''}<header class="bar"{'' if path else ' style="background:var(--sun)"'}><a class="name" href="/">{MARK}Awesome Video</a>{nav}<a href="{REPO}">GitHub</a></header>{'</div>' if path else ''}
+<main{' class="page"' if path else ''}>
 {body}
 </main>
-<footer><p>Awesome Video is an independent, MIT licensed project. It is not affiliated with Anthropic.</p><p><a href="{REPO}">Source on GitHub</a> <a href="{REPO}/issues">Report a problem</a> <a href="/llms.txt">llms.txt</a></p></footer>
+<footer><p>Awesome Video is an independent, MIT licensed project. It is not affiliated with Anthropic.</p><a href="{REPO}">Source</a><a href="{REPO}/issues">Report a problem</a></footer>
+<script>{src('all.js')}</script>{js}
 </body>
 </html>
 '''
     os.makedirs(path or '.',exist_ok=True); open((path or './')+'index.html','w',encoding='utf8').write(out)
 SITE={'@type':'WebSite','@id':BASE+'#site','url':BASE,'name':'Awesome Video','description':'A free video skill for Claude Code'}
 APP={'@type':'SoftwareApplication','name':'Awesome Video','alternateName':'awesome-video-skills','applicationCategory':'MultimediaApplication','operatingSystem':'macOS, Linux','description':'A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.','url':BASE,'downloadUrl':REPO,'license':'https://opensource.org/licenses/MIT','softwareVersion':'1.1.0','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
-CMD='<pre><code>npx skills add awesome-video-skills/awesome-video-skills</code></pre>'
-hero=f'''<div class="hero"><video autoplay muted loop playsinline preload="metadata" poster="/media/awesome-video-launch.jpg" aria-hidden="true" tabindex="-1"><source src="/media/awesome-video-launch.mp4" type="video/mp4"></video></div>
-<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){{const v=document.querySelector(".hero video");v.removeAttribute("autoplay");v.pause()}}</script>
-'''
+CMD=cmd('npx skills add awesome-video-skills/awesome-video-skills')
+SCENES=[('Dot',0,2.5,'#0e1036','#fff',"""// a real fall: less height after each bounce
+const hits = [.5, 1, 1.36, 1.6], tops = [470, 200, 84, 26];
+
+s.tween('.ground', { scaleX: [0, 1] },
+  { at: .5, dur: .5, ease: 'outExpo' });
+s.sfx('riser', 2.5, { dur: .8, gain: .8 });"""),
+('Shape',2.5,4,'#2338e0','#fff',"""// one outline, seven forms, a new one on each beat
+const starts = [.5, 1, 1.5, 2, 2.5, 3];
+
+const p = E('spring(.32)')(clamp((t - starts[k - 1]) / .46, 0, 1));
+const now = a.map((q, i) =>
+  [lerp(q[0], b[i][0], p), lerp(q[1], b[i][1], p)]);
+s.$('#blob').setAttribute('d', poly(now));"""),
+('Path',6.5,3.5,'#fff','#0e1036',"""// the plane rides the curve and the camera follows it
+const d = f(t) * L, a = path.getPointAtLength(d);
+path.style.strokeDasharray = d + ' ' + L * 2;
+
+const look = clamp(a.x - 760, 0, 3100);
+s.$('.world').style.transform =
+  `translateX(${-look}px) scale(${zoom})`;"""),
+('Depth and light',10,7,'#7a2f86','#fff',"""// seven layers, one camera, noon to night
+s.camera([
+  { at: 0, scale: 1.02, x: 130, y: 0 },
+  { at: 2.6, scale: 1.14, x: 20, y: 0, ease: 'inOutSine' },
+  { at: 7, scale: 1.34, x: 10, y: 40, ease: 'inOutSine' }]);
+s.tween('#wa', { y: [420, 0], fontStretch: ['70%', '120%'] },
+  { at: .35, dur: .9, ease: 'outExpo' });"""),
+('Type',17,4,'#ff6548','#0e1036',"""// a drum of words that stops on the beat
+const stops = [.5, 1.5, 2.5];
+
+stops.forEach(h => {
+  a += 45 * E('spring(.3)')(clamp((t - h) / .55, 0, 1)); });
+drum.style.transform = `translateZ(${-R}px)
+  rotateX(${a + go * 200}deg) scale(${1 - go * .96})`;"""),
+('Sound',21,4,'#0e1036','#fff',"""// 72 bars on the same clock as the music
+const beat = (t % B) / B, kick = Math.exp(-beat * 5);
+
+s.$('#core').style.transform =
+  `scale(${(1.6 + .5 * kick) * grow + go * 19})`;
+s.sfx('riser', 4, { dur: .9, gain: .9 });"""),
+('Name',25,5.5,'#fff','#0e1036',"""// five clips add up to a play button
+s.tween(e, { scaleY: [0, 1], y: [i % 2 ? 260 : -260, 0] },
+  { at: .05 + i * .09, dur: .65, ease: 'spring(.3)' });
+
+s.sfx('pop', .1 + i * .09, { note: 62, gain: .8 });""")]
+import re
+def paint(c): return re.sub(r"(//[^\n]*)",r"<b>\1</b>",e(c).replace('&#x27;',"'"))
+BITS=json.dumps([paint(x[5]) for x in SCENES],ensure_ascii=False).replace('</','<\\/')
 page('','Awesome Video: a video skill for Claude Code','Make videos with Claude. Awesome Video is a free skill that turns a request into a finished MP4 with motion design, voice, music and sound, on your own computer.',f'''
-<h1>Make videos with Claude</h1>
-<p class="lead">Awesome Video is a free video skill for Claude Code. Ask for a launch film, an explainer or a short, and get a finished MP4 with motion, voice, music and sound. Claude wrote the film above in code. <a href="{YT}">Watch it with sound</a>.</p>
-{CMD}
-<p>Then ask, in your own words:</p>
-<ul class="asks">
+<div class="top">
+<div class="open"><div><h1>Make videos with Claude</h1>
+<p>Awesome Video is a free video skill for Claude Code. Ask for a launch film, an explainer or a short, and get a finished MP4 with voice, music and sound.</p>
+{CMD}</div>
+<div class="film"><iframe id="film" src="/play/" title="One dot, a 30 second film drawn live in your browser" tabindex="-1"></iframe></div></div>
+<div class="time"><button class="play" type="button">Play</button><div class="clips">{''.join(f'<button type="button" data-at="{x[1]}" style="--d:{x[2]};--c:{x[3]};--i:{x[4]}" aria-label="{x[0]}">{x[0]}</button>' for x in SCENES)}<i class="head"></i></div></div>
+</div>
+<div class="draws"><div><h2>That is not a video file</h2><p>Your browser is drawing it now, from code that Claude wrote. This is part of the scene on screen. When you want an MP4, the skill photographs every frame and adds the sound.</p><p><a href="{REPO}/tree/main/examples/one-dot">Read the whole film</a></p></div>
+<pre><code id="code">{paint(SCENES[0][5])}</code></pre></div>
+<section class="plain"><h2>More films, each with its source</h2>
+<div class="films">
+<div class="card">{clip(FILMS[0])}<h3>Launch film</h3><p>One day, from dawn to dusk, while a video gets made. It took several rounds of review.</p></div>
+<div class="card tall">{clip(FILMS[4])}<h3>Sky pinball</h3><p>Why the sky is blue. Made from one short prompt.</p></div>
+<div class="card">{clip(FILMS[1])}<h3>Solar shadow</h3><p>The shadow is the price of one watt, to scale.</p></div>
+<div class="card">{clip(FILMS[2])}<h3>Broken tiles</h3><p>Smashed on screen, and the QR code still scans.</p></div>
+</div></section>
+<section class="plain asks"><h2>Say it the way you would to an editor</h2><ul>
 <li>Make a 30 second launch video for this repo. Look at the README and the app first.</li>
 <li>Explain how QR codes survive damage, in a 40 second video with a voice.</li>
 <li>Turn sales.csv into a vertical video about our best month.</li>
-<li>Cut interview.mov down to the best 45 seconds, warm it up a bit and add captions.</li>
-</ul>
-<h2>Videos made with it</h2>
-<div class="pair"><figure>{video(FILMS[1])}<figcaption><b>Solar shadow.</b> The shadow is the price of one watt, to scale.</figcaption></figure>
-<figure>{video(FILMS[2])}<figcaption><b>Broken tiles.</b> Smashed on screen, and the QR code still scans.</figcaption></figure></div>
-<p><a href="/examples/">See all five, with their source</a></p>
-<h2>What the skill gives Claude</h2>
-<dl>
-<dt>A point of view</dt><dd>Before drawing, Claude writes the one sentence the video must say, picks a visual world from the subject, and lists the clichés it will not use.</dd>
-<dt>Timing from the voice</dt><dd>Narration is made first, so the pictures land on the words.</dd>
-<dt>Sound from the picture</dt><dd>Each landing on the timeline leaves a mark, and the soundtrack is built from those marks.</dd>
-<dt>A checker</dt><dd>It measures the finished film for small text, weak contrast, words that collide, lines that leave too soon and bad loudness. Claude then fixes what it finds.</dd>
-</dl>
-<h2>Questions</h2>
-<dl>{''.join(f'<dt>{e(q)}</dt><dd>{e(a)}</dd>' for q,a in FAQ)}</dl>
-''',[SITE,APP,vobj(FILMS[0]),{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ]}],hero)
+<li>Cut interview.mov down to the best 45 seconds, warm it up a bit and add captions.</li></ul></section>
+<section class="plain check"><h2>It checks its own work</h2><p>The checker measures the finished film, and Claude fixes what it finds. These are real lines from our films.</p>
+<pre><code>0:01.0  overlap     "frame 0030 of 1029" collides with "this video."
+0:32.3  contrast    "Free. MIT licence." has 3.0:1; it needs 4.5:1
+0:10.6  small text  "script" is 26px; the minimum at this size is 28px</code></pre></section>
+<section class="plain"><h2>Questions</h2>
+<dl class="faq">{''.join(f'<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>' for q,a in FAQ)}</dl></section>
+''',[SITE,APP,vobj(FILMS[0]),{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ]}],f'<script type="application/json" id="bits">{BITS}</script><script>{src("home.js")}</script>')
 page('install/','Install the video skill for Claude Code | Awesome Video','Install Awesome Video in Claude Code with one command, check the requirements, and make your first video with Claude.',f'''
 <h1>Install the video skill for Claude Code</h1>
 <p class="lead">One command adds it. There is no account, no API key and no watermark.</p>
@@ -118,7 +171,7 @@ page('install/','Install the video skill for Claude Code | Awesome Video','Insta
 </ul>
 <h2>Make your first video</h2>
 <p>Open Claude Code in any folder and ask:</p>
-<ul class="asks"><li>Make a 15 second video that introduces this project. Show me a few still frames before you animate it.</li></ul>
+<ul><li>Make a 15 second video that introduces this project. Show me a few still frames before you animate it.</li></ul>
 <p>Claude writes a brief, shows stills, animates them, builds the sound and checks the result. You get an MP4 in the project's build folder.</p>
 <h2>Which computers and agents</h2>
 <p>It is tested on macOS and Linux. Windows should work but has not been tested yet. It is built for Claude Code and uses the open <a href="https://agentskills.io">Agent Skills</a> format. It has also been run in Codex. If something breaks, <a href="{REPO}/issues">open an issue</a>.</p>
@@ -130,7 +183,7 @@ node skills/awesome-video/scripts/render.mjs my-video --draft</code></pre>
 page('examples/','Videos made with Claude Code: five examples with source | Awesome Video','Five videos made with Claude Code and the Awesome Video skill: a launch film, two explainers, a data story and a vertical short. Each has its full source.',f'''
 <h1>Videos made with Claude Code</h1>
 <p class="lead">Every film here is code. Play it, then open its source to see how it was made.</p>
-'''+''.join(f'<article{" class=side" if f[0]=="sky-pinball" else ""}>{video(f)}<div><h2>{f[1]}</h2><p>{e(f[6])}</p><p class="links"><a href="{REPO}/tree/main/examples/{f[4]}">Source</a> <a href="{REL}{f[3]}">Full quality MP4</a> <span>{f[2]} seconds</span></p></div></article>\n' for f in FILMS),[SITE]+[vobj(f) for f in FILMS])
+<div class="films">'''+''.join(f'<div class="card{" tall" if f[0]=="sky-pinball" else ""}">{clip(f)}<h2>{f[1]}</h2><p>{e(f[6])}</p><p><a href="{REPO}/tree/main/examples/{f[4]}">Source</a> &nbsp; <a href="{REL}{f[3]}">Full quality MP4</a></p></div>\n' for f in [FILMS[0],FILMS[4],FILMS[1],FILMS[2],FILMS[3]])+'</div>',[SITE]+[vobj(f) for f in FILMS])
 page('how-it-works/','How Claude makes a video from code | Awesome Video','How the Awesome Video skill works: a brief, a voice, still frames, motion, sound and a checker. Also what it cannot do.',f'''
 <h1>How Claude makes a video from code</h1>
 <p class="lead">A film is one web page whose picture depends only on the time. A script photographs every frame, and ffmpeg joins them with the sound.</p>

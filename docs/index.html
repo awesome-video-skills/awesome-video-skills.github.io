@@ -6,8 +6,8 @@
 <title>Awesome Video: a video skill for Claude Code</title>
 <meta name="description" content="Make videos with Claude. Awesome Video is a free skill that turns a request into a finished MP4 with motion design, voice, music and sound, on your own computer.">
 <link rel="canonical" href="https://awesome-video-skills.github.io/">
-<link rel="icon" href="/media/logo.png">
-<meta name="theme-color" content="#1b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20328%20330%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2256%22%20height%3D%22330%22%20fill%3D%22%230e1036%22/%3E%3Crect%20x%3D%2268%22%20y%3D%2234%22%20width%3D%2256%22%20height%3D%22262%22%20fill%3D%22%232338e0%22/%3E%3Crect%20x%3D%22136%22%20y%3D%2268%22%20width%3D%2256%22%20height%3D%22194%22%20fill%3D%22%230e1036%22/%3E%3Crect%20x%3D%22204%22%20y%3D%22102%22%20width%3D%2256%22%20height%3D%22126%22%20fill%3D%22%23ff6548%22/%3E%3Crect%20x%3D%22272%22%20y%3D%22136%22%20width%3D%2256%22%20height%3D%2258%22%20fill%3D%22%230e1036%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffc531">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awesome Video">
 <meta property="og:title" content="Awesome Video: a video skill for Claude Code">
@@ -21,41 +21,139 @@
 <meta name="twitter:title" content="Awesome Video: a video skill for Claude Code">
 <meta name="twitter:description" content="Make videos with Claude. Awesome Video is a free skill that turns a request into a finished MP4 with motion design, voice, music and sound, on your own computer.">
 <meta name="twitter:image" content="https://awesome-video-skills.github.io/media/social.png">
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://awesome-video-skills.github.io/", "url": "https://awesome-video-skills.github.io/", "name": "Awesome Video: a video skill for Claude Code", "description": "Make videos with Claude. Awesome Video is a free skill that turns a request into a finished MP4 with motion design, voice, music and sound, on your own computer.", "isPartOf": {"@id": "https://awesome-video-skills.github.io/#site"}}, {"@type": "WebSite", "@id": "https://awesome-video-skills.github.io/#site", "url": "https://awesome-video-skills.github.io/", "name": "Awesome Video", "description": "A free video skill for Claude Code"}, {"@type": "SoftwareApplication", "name": "Awesome Video", "alternateName": "awesome-video-skills", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Linux", "description": "A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.", "url": "https://awesome-video-skills.github.io/", "downloadUrl": "https://github.com/awesome-video-skills/awesome-video-skills", "license": "https://opensource.org/licenses/MIT", "softwareVersion": "1.1.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "VideoObject", "name": "Launch film, made with the Awesome Video skill for Claude Code", "description": "One day, from dawn to dusk, while a single video gets made. A request is typed, a button is pressed, and everything after that is the answer. It took several rounds of review. The coffee app in it is invented and the photographs are CC0.", "thumbnailUrl": "https://awesome-video-skills.github.io/media/awesome-video-launch.jpg", "uploadDate": "2026-12-27T12:00:00+05:45", "duration": "PT32S", "contentUrl": "https://awesome-video-skills.github.io/media/awesome-video-launch.mp4"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Claude make videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, by writing them as code. With the Awesome Video skill, Claude Code plans the film, draws it as a web page, renders every frame, adds voice, music and effects, and saves an MP4."}}, {"@type": "Question", "name": "Is this for making videos or watching them?", "acceptedAnswer": {"@type": "Answer", "text": "Making them. It can also cut, reframe, grade and caption footage that you already have."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The skill is free and MIT licensed. You need your own access to Claude."}}, {"@type": "Question", "name": "Where does it run?", "acceptedAnswer": {"@type": "Answer", "text": "Rendering, narration and sound run on your computer. Claude reads whatever you show it, as in any Claude Code session."}}, {"@type": "Question", "name": "Do I need After Effects or Remotion?", "acceptedAnswer": {"@type": "Answer", "text": "No. The skill has its own small timeline and renders with a Chromium browser and ffmpeg."}}, {"@type": "Question", "name": "Can it make realistic footage of people or places?", "acceptedAnswer": {"@type": "Answer", "text": "No. It draws and edits. Bring your own footage, or make clips with a video model and edit them here."}}]}]}</script>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0e1036;--blue:#2338e0;--sun:#ffc531;--coral:#ff6548;--mono:ui-monospace,Menlo,Consolas,monospace;--pad:clamp(1.1rem,4vw,3.5rem)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font:450 1.0625rem/1.55 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:900;font-stretch:118%;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.5vw,6rem);line-height:.92}
+h2{font-size:clamp(1.9rem,3.6vw,3.3rem);line-height:.98}
+h3{font-size:1.35rem;line-height:1.1;font-stretch:110%;letter-spacing:-.02em}
+p{margin:0 0 1rem;max-width:62ch}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center;padding:1rem var(--pad)}
+.bar a{text-decoration:none;font-weight:600;padding:.3rem 0}
+.bar a:hover,.bar a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+.name{display:flex;gap:.6rem;align-items:center;margin-right:auto}.name svg{height:1.5rem;width:auto}
+.top{background:var(--sun)}
+.open{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,16fr);gap:clamp(1.5rem,3vw,3rem);align-items:center;padding:clamp(1rem,3vh,2.5rem) var(--pad) clamp(1.2rem,3vh,2rem)}
+.open p{font-size:1.2rem;margin:1.3rem 0}
+.page .cmd{margin-bottom:1.6rem}
+.cmd{display:flex;background:var(--navy);color:#fff;max-width:34rem}
+.cmd code{flex:1;min-width:0;padding:.95rem 1rem;font:500 clamp(.72rem,.95vw,.82rem)/1.5 var(--mono);letter-spacing:-.02em;overflow-wrap:anywhere}
+.cmd button{border:0;background:var(--blue);color:#fff;padding:0 1.15rem;font-weight:700}
+.cmd button:hover{background:var(--coral);color:var(--navy)}
+.film{position:relative;aspect-ratio:16/9;background:var(--navy);overflow:hidden}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.time{position:relative;display:flex;gap:3px;margin:0 var(--pad);padding-bottom:1.4rem}
+.play{flex:none;width:4.6rem;border:0;background:var(--navy);color:#fff;font-weight:700}
+.play:hover{background:var(--blue)}
+.clips{position:relative;display:flex;gap:3px;flex:1;min-width:0}
+.clips button{flex:var(--d) 1 0;min-width:0;height:3.4rem;border:0;padding:.45rem .6rem;text-align:left;font-weight:700;font-size:.92rem;line-height:1;overflow:hidden;background:var(--c);color:var(--i,#fff)}
+.clips button:hover{text-decoration:underline;text-decoration-thickness:3px}
+.head{position:absolute;top:-6px;bottom:-6px;left:0;width:4px;margin-left:-2px;background:var(--navy);box-shadow:0 0 0 2px var(--sun);pointer-events:none}
+.draws{background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,3vw,3rem);padding:clamp(2.5rem,6vw,5rem) var(--pad)}
+.draws p{margin-top:1.2rem;font-size:1.1rem}
+pre{margin:0;overflow-x:auto;font:500 .92rem/1.7 var(--mono);tab-size:2}
+.draws pre{min-height:15rem}
+.draws pre b{color:var(--sun);font-weight:500}
+section.plain{padding:clamp(3rem,7vw,6rem) var(--pad)}
+.films{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem clamp(1rem,2vw,2rem);margin-top:2rem}
+.films>:nth-child(1){grid-column:1/9}.films>:nth-child(2){grid-column:9/13;grid-row:1/3}.films>:nth-child(3){grid-column:1/5}.films>:nth-child(4){grid-column:5/9}.films>:nth-child(5){grid-column:1/9}
+.card p{margin:.7rem 0 0;font-size:1rem}.card h3{margin-top:.8rem}
+.clip{position:relative;display:block;width:100%;padding:0;border:0;background:var(--navy);aspect-ratio:var(--r,16/9);overflow:hidden}
+.clip img,.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.clip span{position:absolute;left:0;bottom:0;background:var(--sun);color:var(--navy);font-weight:800;padding:.55rem .85rem}
+.clip:hover span{background:var(--coral)}
+.asks{background:var(--blue);color:#fff}
+.asks ul{list-style:none;margin:2rem 0 0;padding:0}
+.asks li{font-size:clamp(1.3rem,2.5vw,2.1rem);font-weight:650;line-height:1.2;letter-spacing:-.015em;padding:1.05rem 0;border-top:2px solid #ffffff55;max-width:44rem}
+.check{background:var(--coral)}
+.check pre{margin-top:2rem;font-size:clamp(.82rem,1.25vw,1.12rem);font-weight:600}
+.check p{margin-top:1.2rem;font-size:1.1rem}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2rem 3rem;margin:2rem 0 0}
+.faq dt{font-weight:800;font-size:1.12rem;line-height:1.25}.faq dd{margin:.4rem 0 0}
+.page{padding:clamp(1.5rem,4vw,3.5rem) var(--pad) 5rem;max-width:78rem}
+.page h1{font-size:clamp(2.5rem,6vw,5rem);max-width:14ch}
+.page h2{margin:3.2rem 0 1rem;font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.lead{font-size:1.3rem;line-height:1.45;margin:1.4rem 0 2rem}
+.page pre{background:var(--navy);color:#fff;padding:1.1rem 1.2rem;max-width:54rem;margin-bottom:1.2rem}
+.page li{margin:.5rem 0;max-width:62ch}.page ul,.page ol{padding-left:1.2rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:42rem;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.85rem 1rem .85rem 0;border-top:2px solid var(--navy)}th{border:0}
+footer{background:var(--navy);color:#fff;padding:2.2rem var(--pad);display:flex;flex-wrap:wrap;gap:.5rem 2rem}footer p{margin:0 auto 0 0}
+@media(max-width:58rem){.open,.draws{grid-template-columns:1fr}.films{display:block}.card{margin-bottom:2.2rem}.film{margin:0 calc(var(--pad)*-1)}.time{margin:0;gap:2px}.clips{gap:2px}.clips button{font-size:0;height:2.8rem}.tall{max-width:20rem}}
+@media(max-width:34rem){.bar{gap:.1rem 1.1rem}.name{flex:1 0 100%}}
+.cmd span{display:inline-block}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://awesome-video-skills.github.io/", "url": "https://awesome-video-skills.github.io/", "name": "Awesome Video: a video skill for Claude Code", "description": "Make videos with Claude. Awesome Video is a free skill that turns a request into a finished MP4 with motion design, voice, music and sound, on your own computer.", "isPartOf": {"@id": "https://awesome-video-skills.github.io/#site"}}, {"@type": "WebSite", "@id": "https://awesome-video-skills.github.io/#site", "url": "https://awesome-video-skills.github.io/", "name": "Awesome Video", "description": "A free video skill for Claude Code"}, {"@type": "SoftwareApplication", "name": "Awesome Video", "alternateName": "awesome-video-skills", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Linux", "description": "A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.", "url": "https://awesome-video-skills.github.io/", "downloadUrl": "https://github.com/awesome-video-skills/awesome-video-skills", "license": "https://opensource.org/licenses/MIT", "softwareVersion": "1.1.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "VideoObject", "name": "Launch film, made with the Awesome Video skill for Claude Code", "description": "One day, from dawn to dusk, while a single video gets made. A request is typed, a button is pressed, and everything after that is the answer. It took several rounds of review. The coffee app in it is invented and the photographs are CC0.", "thumbnailUrl": "https://awesome-video-skills.github.io/media/awesome-video-launch.webp", "uploadDate": "2026-12-27T12:00:00+05:45", "duration": "PT32S", "contentUrl": "https://awesome-video-skills.github.io/media/awesome-video-launch.mp4"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Claude make videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, by writing them as code. With the Awesome Video skill, Claude Code plans the film, draws it as a web page, renders every frame, adds voice, music and effects, and saves an MP4."}}, {"@type": "Question", "name": "Is this for making videos or watching them?", "acceptedAnswer": {"@type": "Answer", "text": "Making them. It can also cut, reframe, grade and caption footage that you already have."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The skill is free and MIT licensed. You need your own access to Claude."}}, {"@type": "Question", "name": "Where does it run?", "acceptedAnswer": {"@type": "Answer", "text": "Rendering, narration and sound run on your computer. Claude reads whatever you show it, as in any Claude Code session."}}, {"@type": "Question", "name": "Do I need After Effects or Remotion?", "acceptedAnswer": {"@type": "Answer", "text": "No. The skill has its own small timeline and renders with a Chromium browser and ffmpeg."}}, {"@type": "Question", "name": "Can it make realistic footage of people or places?", "acceptedAnswer": {"@type": "Answer", "text": "No. It draws and edits. Bring your own footage, or make clips with a video model and edit them here."}}]}]}</script>
 </head>
 <body>
-<header class="bar"><a class="name" href="/">Awesome Video</a><nav aria-label="Pages"><a href="/" aria-current=page>Home</a><a href="/install/">Install</a><a href="/examples/">Examples</a><a href="/how-it-works/">How it works</a><a href="/compare/">Compare</a></nav><a class="gh" href="https://github.com/awesome-video-skills/awesome-video-skills">GitHub</a></header>
-<div class="hero"><video autoplay muted loop playsinline preload="metadata" poster="/media/awesome-video-launch.jpg" aria-hidden="true" tabindex="-1"><source src="/media/awesome-video-launch.mp4" type="video/mp4"></video></div>
-<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){const v=document.querySelector(".hero video");v.removeAttribute("autoplay");v.pause()}</script>
+<header class="bar" style="background:var(--sun)"><a class="name" href="/"><svg viewBox="0 0 328 330" aria-hidden="true"><rect x="0" y="0" width="56" height="330" fill="#0e1036"/><rect x="68" y="34" width="56" height="262" fill="#2338e0"/><rect x="136" y="68" width="56" height="194" fill="#0e1036"/><rect x="204" y="102" width="56" height="126" fill="#ff6548"/><rect x="272" y="136" width="56" height="58" fill="#0e1036"/></svg>Awesome Video</a><a href="/install/">Install</a><a href="/examples/">Examples</a><a href="/how-it-works/">How it works</a><a href="/compare/">Compare</a><a href="https://github.com/awesome-video-skills/awesome-video-skills">GitHub</a></header>
 <main>
 
-<h1>Make videos with Claude</h1>
-<p class="lead">Awesome Video is a free video skill for Claude Code. Ask for a launch film, an explainer or a short, and get a finished MP4 with motion, voice, music and sound. Claude wrote the film above in code. <a href="https://youtu.be/DCE_Y5snzQM">Watch it with sound</a>.</p>
-<pre><code>npx skills add awesome-video-skills/awesome-video-skills</code></pre>
-<p>Then ask, in your own words:</p>
-<ul class="asks">
+<div class="top">
+<div class="open"><div><h1>Make videos with Claude</h1>
+<p>Awesome Video is a free video skill for Claude Code. Ask for a launch film, an explainer or a short, and get a finished MP4 with voice, music and sound.</p>
+<div class="cmd"><code>npx skills add <span>awesome-video-skills/awesome-video-skills</span></code><button type="button" data-copy="npx skills add awesome-video-skills/awesome-video-skills">Copy</button></div></div>
+<div class="film"><iframe id="film" src="/play/" title="One dot, a 30 second film drawn live in your browser" tabindex="-1"></iframe></div></div>
+<div class="time"><button class="play" type="button">Play</button><div class="clips"><button type="button" data-at="0" style="--d:2.5;--c:#0e1036;--i:#fff" aria-label="Dot">Dot</button><button type="button" data-at="2.5" style="--d:4;--c:#2338e0;--i:#fff" aria-label="Shape">Shape</button><button type="button" data-at="6.5" style="--d:3.5;--c:#fff;--i:#0e1036" aria-label="Path">Path</button><button type="button" data-at="10" style="--d:7;--c:#7a2f86;--i:#fff" aria-label="Depth and light">Depth and light</button><button type="button" data-at="17" style="--d:4;--c:#ff6548;--i:#0e1036" aria-label="Type">Type</button><button type="button" data-at="21" style="--d:4;--c:#0e1036;--i:#fff" aria-label="Sound">Sound</button><button type="button" data-at="25" style="--d:5.5;--c:#fff;--i:#0e1036" aria-label="Name">Name</button><i class="head"></i></div></div>
+</div>
+<div class="draws"><div><h2>That is not a video file</h2><p>Your browser is drawing it now, from code that Claude wrote. This is part of the scene on screen. When you want an MP4, the skill photographs every frame and adds the sound.</p><p><a href="https://github.com/awesome-video-skills/awesome-video-skills/tree/main/examples/one-dot">Read the whole film</a></p></div>
+<pre><code id="code"><b>// a real fall: less height after each bounce</b>
+const hits = [.5, 1, 1.36, 1.6], tops = [470, 200, 84, 26];
+
+s.tween('.ground', { scaleX: [0, 1] },
+  { at: .5, dur: .5, ease: 'outExpo' });
+s.sfx('riser', 2.5, { dur: .8, gain: .8 });</code></pre></div>
+<section class="plain"><h2>More films, each with its source</h2>
+<div class="films">
+<div class="card"><button class="clip" type="button" data-src="/media/awesome-video-launch.mp4" aria-label="Play Launch film"><img src="/media/awesome-video-launch.webp" alt="" loading="lazy" decoding="async"><span>Play 0:32</span></button><h3>Launch film</h3><p>One day, from dawn to dusk, while a video gets made. It took several rounds of review.</p></div>
+<div class="card tall"><button class="clip" type="button" style="--r:9/16" data-src="/media/sky-pinball.mp4" aria-label="Play Sky pinball"><img src="/media/sky-pinball.webp" alt="" loading="lazy" decoding="async"><span>Play 0:22</span></button><h3>Sky pinball</h3><p>Why the sky is blue. Made from one short prompt.</p></div>
+<div class="card"><button class="clip" type="button" data-src="/media/solar-shadow.mp4" aria-label="Play Solar shadow"><img src="/media/solar-shadow.webp" alt="" loading="lazy" decoding="async"><span>Play 0:30</span></button><h3>Solar shadow</h3><p>The shadow is the price of one watt, to scale.</p></div>
+<div class="card"><button class="clip" type="button" data-src="/media/broken-tiles.mp4" aria-label="Play Broken tiles"><img src="/media/broken-tiles.webp" alt="" loading="lazy" decoding="async"><span>Play 0:37</span></button><h3>Broken tiles</h3><p>Smashed on screen, and the QR code still scans.</p></div>
+</div></section>
+<section class="plain asks"><h2>Say it the way you would to an editor</h2><ul>
 <li>Make a 30 second launch video for this repo. Look at the README and the app first.</li>
 <li>Explain how QR codes survive damage, in a 40 second video with a voice.</li>
 <li>Turn sales.csv into a vertical video about our best month.</li>
-<li>Cut interview.mov down to the best 45 seconds, warm it up a bit and add captions.</li>
-</ul>
-<h2>Videos made with it</h2>
-<div class="pair"><figure><video controls playsinline preload="none" width="1280" height="720" poster="/media/solar-shadow.jpg" aria-label="Solar shadow"><source src="/media/solar-shadow.mp4" type="video/mp4"></video><figcaption><b>Solar shadow.</b> The shadow is the price of one watt, to scale.</figcaption></figure>
-<figure><video controls playsinline preload="none" width="1280" height="720" poster="/media/broken-tiles.jpg" aria-label="Broken tiles"><source src="/media/broken-tiles.mp4" type="video/mp4"></video><figcaption><b>Broken tiles.</b> Smashed on screen, and the QR code still scans.</figcaption></figure></div>
-<p><a href="/examples/">See all five, with their source</a></p>
-<h2>What the skill gives Claude</h2>
-<dl>
-<dt>A point of view</dt><dd>Before drawing, Claude writes the one sentence the video must say, picks a visual world from the subject, and lists the clichés it will not use.</dd>
-<dt>Timing from the voice</dt><dd>Narration is made first, so the pictures land on the words.</dd>
-<dt>Sound from the picture</dt><dd>Each landing on the timeline leaves a mark, and the soundtrack is built from those marks.</dd>
-<dt>A checker</dt><dd>It measures the finished film for small text, weak contrast, words that collide, lines that leave too soon and bad loudness. Claude then fixes what it finds.</dd>
-</dl>
-<h2>Questions</h2>
-<dl><dt>Can Claude make videos?</dt><dd>Yes, by writing them as code. With the Awesome Video skill, Claude Code plans the film, draws it as a web page, renders every frame, adds voice, music and effects, and saves an MP4.</dd><dt>Is this for making videos or watching them?</dt><dd>Making them. It can also cut, reframe, grade and caption footage that you already have.</dd><dt>What does it cost?</dt><dd>The skill is free and MIT licensed. You need your own access to Claude.</dd><dt>Where does it run?</dt><dd>Rendering, narration and sound run on your computer. Claude reads whatever you show it, as in any Claude Code session.</dd><dt>Do I need After Effects or Remotion?</dt><dd>No. The skill has its own small timeline and renders with a Chromium browser and ffmpeg.</dd><dt>Can it make realistic footage of people or places?</dt><dd>No. It draws and edits. Bring your own footage, or make clips with a video model and edit them here.</dd></dl>
+<li>Cut interview.mov down to the best 45 seconds, warm it up a bit and add captions.</li></ul></section>
+<section class="plain check"><h2>It checks its own work</h2><p>The checker measures the finished film, and Claude fixes what it finds. These are real lines from our films.</p>
+<pre><code>0:01.0  overlap     "frame 0030 of 1029" collides with "this video."
+0:32.3  contrast    "Free. MIT licence." has 3.0:1; it needs 4.5:1
+0:10.6  small text  "script" is 26px; the minimum at this size is 28px</code></pre></section>
+<section class="plain"><h2>Questions</h2>
+<dl class="faq"><div><dt>Can Claude make videos?</dt><dd>Yes, by writing them as code. With the Awesome Video skill, Claude Code plans the film, draws it as a web page, renders every frame, adds voice, music and effects, and saves an MP4.</dd></div><div><dt>Is this for making videos or watching them?</dt><dd>Making them. It can also cut, reframe, grade and caption footage that you already have.</dd></div><div><dt>What does it cost?</dt><dd>The skill is free and MIT licensed. You need your own access to Claude.</dd></div><div><dt>Where does it run?</dt><dd>Rendering, narration and sound run on your computer. Claude reads whatever you show it, as in any Claude Code session.</dd></div><div><dt>Do I need After Effects or Remotion?</dt><dd>No. The skill has its own small timeline and renders with a Chromium browser and ffmpeg.</dd></div><div><dt>Can it make realistic footage of people or places?</dt><dd>No. It draws and edits. Bring your own footage, or make clips with a video model and edit them here.</dd></div></dl></section>
 
 </main>
-<footer><p>Awesome Video is an independent, MIT licensed project. It is not affiliated with Anthropic.</p><p><a href="https://github.com/awesome-video-skills/awesome-video-skills">Source on GitHub</a> <a href="https://github.com/awesome-video-skills/awesome-video-skills/issues">Report a problem</a> <a href="/llms.txt">llms.txt</a></p></footer>
+<footer><p>Awesome Video is an independent, MIT licensed project. It is not affiliated with Anthropic.</p><a href="https://github.com/awesome-video-skills/awesome-video-skills">Source</a><a href="https://github.com/awesome-video-skills/awesome-video-skills/issues">Report a problem</a></footer>
+<script>document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');
+  if(b){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1600)}
+  const c=e.target.closest('button.clip');
+  if(c){const d=document.createElement('div');d.className=c.className;d.style.cssText=c.style.cssText;d.innerHTML=`<video controls autoplay playsinline poster="${c.querySelector('img').src}" src="${c.dataset.src}"></video>`;c.replaceWith(d);d.firstChild.focus()}
+});
+</script><script type="application/json" id="bits">["<b>// a real fall: less height after each bounce<\/b>\nconst hits = [.5, 1, 1.36, 1.6], tops = [470, 200, 84, 26];\n\ns.tween('.ground', { scaleX: [0, 1] },\n  { at: .5, dur: .5, ease: 'outExpo' });\ns.sfx('riser', 2.5, { dur: .8, gain: .8 });", "<b>// one outline, seven forms, a new one on each beat<\/b>\nconst starts = [.5, 1, 1.5, 2, 2.5, 3];\n\nconst p = E('spring(.32)')(clamp((t - starts[k - 1]) / .46, 0, 1));\nconst now = a.map((q, i) =&gt;\n  [lerp(q[0], b[i][0], p), lerp(q[1], b[i][1], p)]);\ns.$('#blob').setAttribute('d', poly(now));", "<b>// the plane rides the curve and the camera follows it<\/b>\nconst d = f(t) * L, a = path.getPointAtLength(d);\npath.style.strokeDasharray = d + ' ' + L * 2;\n\nconst look = clamp(a.x - 760, 0, 3100);\ns.$('.world').style.transform =\n  `translateX(${-look}px) scale(${zoom})`;", "<b>// seven layers, one camera, noon to night<\/b>\ns.camera([\n  { at: 0, scale: 1.02, x: 130, y: 0 },\n  { at: 2.6, scale: 1.14, x: 20, y: 0, ease: 'inOutSine' },\n  { at: 7, scale: 1.34, x: 10, y: 40, ease: 'inOutSine' }]);\ns.tween('#wa', { y: [420, 0], fontStretch: ['70%', '120%'] },\n  { at: .35, dur: .9, ease: 'outExpo' });", "<b>// a drum of words that stops on the beat<\/b>\nconst stops = [.5, 1.5, 2.5];\n\nstops.forEach(h =&gt; {\n  a += 45 * E('spring(.3)')(clamp((t - h) / .55, 0, 1)); });\ndrum.style.transform = `translateZ(${-R}px)\n  rotateX(${a + go * 200}deg) scale(${1 - go * .96})`;", "<b>// 72 bars on the same clock as the music<\/b>\nconst beat = (t % B) / B, kick = Math.exp(-beat * 5);\n\ns.$('#core').style.transform =\n  `scale(${(1.6 + .5 * kick) * grow + go * 19})`;\ns.sfx('riser', 4, { dur: .9, gain: .9 });", "<b>// five clips add up to a play button<\/b>\ns.tween(e, { scaleY: [0, 1], y: [i % 2 ? 260 : -260, 0] },\n  { at: .05 + i * .09, dur: .65, ease: 'spring(.3)' });\n\ns.sfx('pop', .1 + i * .09, { note: 62, gain: .8 });"]</script><script>const $=q=>document.querySelector(q),frame=$('#film'),play=$('.play'),head=$('.head'),clips=[...document.querySelectorAll('.clips button')],code=$('#code'),bits=JSON.parse($('#bits').textContent);
+let film,on=false,t=0,last=0,seen=true,shown=-1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(){
+  film.seek(t);
+  let i=clips.length-1;while(i&&t<+clips[i].dataset.at)i--;
+  const c=clips[i],end=+(clips[i+1]?.dataset.at||film.duration),p=(t-c.dataset.at)/(end-c.dataset.at);
+  head.style.transform=`translateX(${c.offsetLeft+c.offsetWidth*p}px)`;
+  if(i!==shown){shown=i;code.innerHTML=bits[i];clips.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+}
+function tick(n){if(!on||!seen)return;t=(t+Math.min(.1,(n-last)/1000))%film.duration;last=n;show();requestAnimationFrame(tick)}
+function go(v){on=v;play.textContent=on?'Pause':'Play';if(on){last=performance.now();requestAnimationFrame(tick)}}
+play.onclick=()=>film&&go(!on);
+clips.forEach(b=>b.onclick=()=>{if(film){t=+b.dataset.at+(on?0:1);show()}});
+new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was&&on){last=performance.now();requestAnimationFrame(tick)}}).observe(frame);
+async function start(){film=frame.contentWindow.__video;if(!film)return;await film.loaded;if(still){t=12;show()}else{show();go(true)}}
+frame.contentDocument?.readyState==='complete'&&frame.contentWindow.__video?start():frame.addEventListener('load',start);
+</script>
 </body>
 </html>
