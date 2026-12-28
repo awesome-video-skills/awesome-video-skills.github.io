@@ -189,7 +189,7 @@ page('install/','Install the video skill for Claude Code | Awesome Video','Insta
 <ul><li>Make a 15 second video that introduces this project. Show me a few still frames before you animate it.</li></ul>
 <p>Claude writes a brief, shows stills, animates them, builds the sound and checks the result. You get an MP4 in the project's build folder. To see a whole film taken apart, read <a href="/examples/launch-video/">how our launch video was made</a>.</p>
 <h2>Which computers and agents</h2>
-<p>It is tested on macOS and Linux. Windows should work but has not been tested yet. It is built for Claude Code and uses the open <a href="https://agentskills.io">Agent Skills</a> format. It has also been run in Codex. If something breaks, <a href="{REPO}/issues">open an issue</a>.</p>
+<p>It is tested on macOS and Linux. Windows should work but has not been tested yet. It is built for Claude Code and uses the open <a href="https://agentskills.io">Agent Skills</a> format. It also works in Codex and Cursor. If something breaks, <a href="{REPO}/issues">open an issue</a>.</p>
 <h2>Use it without an agent</h2>
 <pre><code>git clone {REPO} &amp;&amp; cd awesome-video-skills
 node skills/awesome-video/scripts/new.mjs my-video --format vertical
