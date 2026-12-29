@@ -9,6 +9,7 @@ VERIFY='' # search engine verification <meta> tags for the home page
 REL=REPO+'/releases/download/'
 YT='https://youtu.be/DCE_Y5snzQM'
 DAY='2026-12-27'
+EDITED={'':'2026-12-29','install/':'2026-12-29','how-it-works/':'2026-12-29'} # pages changed since DAY
 NAV=[('','Home'),('install/','Install'),('examples/','Examples'),('how-it-works/','How it works'),('compare/','Compare')]
 FILMS=[
  ('awesome-video-launch','Launch film',32,'v1.1.0/launch.mp4','launch','2026-12-27','One day, from dawn to dusk, while a single video gets made. A request is typed, a button is pressed, and everything after that is the answer. It took several rounds of review. The coffee app in it is invented and the photographs are CC0.'),
@@ -21,7 +22,9 @@ ALT={'awesome-video-launch':'The words Awesome Video behind a mountain peak at d
 GUIDE={'awesome-video-launch':('examples/launch-video/','How it was made'),'solar-shadow':('examples/csv-to-video/','From CSV to film'),'sky-pinball':('examples/sky-pinball/','With and without the skill')}
 FAQ=[
  ('Can Claude make videos?','Yes, in two ways. Claude Motion makes short animations and can export MP4, on Team and Enterprise plans. Claude Code can write a video as code, which is what Awesome Video helps it do: it plans the film, draws and renders every frame, adds voice, music and effects, and saves an MP4.'),
- ('Is this for making videos or watching them?','Making them. It can also cut, reframe and grade footage that you already have. It can caption its own narration, but it has no speech-to-text, so supply the words if you want captions on your footage.'),
+ ('Is this for making videos or watching them?','Making them. It can also cut, reframe, grade and caption footage that you already have.'),
+ ('Can Claude edit a video of me talking?','Yes. The skill transcribes the clip on your computer and proposes which pauses, filler words and false starts to cut. You can change the list. Then it cuts the picture and sound together and adds captions. It is tested in English only.'),
+ ('Can it use my real website or app?','Yes. Give it the address of a public page or an app running on your computer. It captures the real screens, colours, type and wording. It does not sign in or fill in forms.'),
  ('What does it cost?','The skill is free and MIT licensed. You need your own access to Claude.'),
  ('Can I add a voiceover without an API key?','Yes. The voice model runs on your computer. It needs uv, and it downloads about 340 MB the first time. You still need your own access to Claude.'),
  ('Where does it run?','Rendering, narration and sound run on your computer. Claude reads whatever you show it, as in any Claude Code session.'),
@@ -46,7 +49,7 @@ PAGES=[]
 def vobj(f):
     return {'url':BASE+(GUIDE[f[0]][0] if f[0] in GUIDE else 'examples/'),'@type':'VideoObject','name':f[1]+', made with the Awesome Video skill for Claude Code','description':f[6],'thumbnailUrl':BASE+f'media/{f[0]}.webp','uploadDate':f[5]+'T12:00:00+05:45','duration':f'PT{f[2]}S','contentUrl':BASE+f'media/{f[0]}.mp4'}
 def page(path,title,desc,body,ld,js='',card='',alt='The words Awesome Video behind a mountain at dawn',day=DAY):
-    PAGES.append((path,day)); img,iw,ih=(f'media/{card}-card.jpg',1280,720) if card else ('media/social.png',1280,640)
+    PAGES.append((path,EDITED.get(path,day))); img,iw,ih=(f'media/{card}-card.jpg',1280,720) if card else ('media/social.png',1280,640)
     nav=''.join(f'<a href="/{p}"{" aria-current=page" if p==path else ""}>{n}</a>' for p,n in NAV[1:])
     url=BASE+path
     graph=[{'@type':'WebPage','@id':url,'url':url,'name':title,'description':desc,'isPartOf':{'@id':BASE+'#site'}}]+ld
@@ -90,7 +93,7 @@ def page(path,title,desc,body,ld,js='',card='',alt='The words Awesome Video behi
     if path=='404.html': PAGES.pop(); return open(path,'w',encoding='utf8').write(out.replace(f'<link rel="canonical" href="{url}">','<meta name="robots" content="noindex">'))
     os.makedirs(path or '.',exist_ok=True); open((path or './')+'index.html','w',encoding='utf8').write(out)
 SITE={'@type':'WebSite','@id':BASE+'#site','url':BASE,'name':'Awesome Video','description':'A free video skill for Claude Code'}
-APP={'@type':'SoftwareApplication','name':'Awesome Video','alternateName':'awesome-video-skills','applicationCategory':'MultimediaApplication','operatingSystem':'macOS, Linux','description':'A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.','url':BASE,'downloadUrl':REPO,'license':'https://opensource.org/licenses/MIT','softwareVersion':'1.1.0','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
+APP={'@type':'SoftwareApplication','name':'Awesome Video','alternateName':'awesome-video-skills','applicationCategory':'MultimediaApplication','operatingSystem':'macOS, Linux','description':'A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.','url':BASE,'downloadUrl':REPO,'license':'https://opensource.org/licenses/MIT','softwareVersion':'1.2.0','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
 CMD=cmd('npx skills add awesome-video-skills/awesome-video-skills')
 FILM,FJS=src('film.html').split('<!--js-->')
 SCENES=[('Dot',0,2.5,'#0e1036','#fff',"""// a real fall: less height after each bounce
@@ -162,6 +165,8 @@ page('','Awesome Video: a video skill for Claude Code','Make videos with Claude.
 <li>Make a 30 second launch video for this repo. Look at the README and the app first.</li>
 <li>Explain how QR codes survive damage, in a 40 second video with a voice.</li>
 <li>Turn sales.csv into a vertical video about our best month.</li>
+<li>Make a 25 second film about my site, example.com. Use the real screens.</li>
+<li>Here is me talking for four minutes. Cut the pauses and mistakes, and make a vertical short with captions.</li>
 <li>Cut interview.mov to the part from 0:40 to 1:25, make it vertical and warm it up a bit.</li></ul></section>
 <section class="plain check"><h2>It checks its own work</h2><p>The checker measures the finished film and prints lines like these. Claude fixes what it finds, then looks again.</p>
 <pre><code>0:01.0  overlap     "frame 0030 of 1029" collides with "this video."
@@ -182,7 +187,7 @@ page('install/','Install the video skill for Claude Code | Awesome Video','Insta
 <li><a href="https://nodejs.org">Node 20 or newer</a></li>
 <li><a href="https://ffmpeg.org">ffmpeg</a></li>
 <li>Chrome, Edge, Brave or Chromium</li>
-<li><a href="https://docs.astral.sh/uv/">uv</a>, only if you want narration. The first narration downloads a voice model of about 340 MB.</li>
+<li><a href="https://docs.astral.sh/uv/">uv</a>, only if you want narration or want to cut a video of someone talking. The first narration downloads a voice model of about 340 MB, and the first transcript downloads a speech model of about 480 MB.</li>
 </ul>
 <h2>Make your first video</h2>
 <p>Open Claude Code in any folder and ask:</p>
@@ -199,7 +204,7 @@ page('examples/','Videos made with Claude Code: five examples with source | Awes
 <h1>Videos made with Claude Code</h1>
 <p class="lead">Every film here is code. Play it, then open its source to see how it was made.</p>
 <div class="films">'''+''.join(f'<div class="card{" tall" if f[0]=="sky-pinball" else ""}">{clip(f)}<h2>{f[1]}</h2><p>{e(f[6])}</p>{links(f).replace("<p>","<p>"+(guide(f)+" &nbsp; " if guide(f) else ""))}</div>\n' for f in [FILMS[0],FILMS[4],FILMS[1],FILMS[2],FILMS[3]])+'</div>',[SITE]+[vobj(f) for f in FILMS if f[0] not in GUIDE])
-LIMITS=[('Small text','28 px at 1920x1080, 35 px at 1080x1920','Fails'),('Overlapping or cut-off text','Checked every 0.2 seconds, while the text is nearly still','Fails'),('Weak contrast','4.5:1, or 3:1 for very large text','Warns, and fails below 70% of the limit'),('Text that leaves too soon','0.4 seconds, plus 0.27 for each word','Warns, and fails below 60% of the limit'),('Nothing moving','1.6 seconds','Warns, and fails after 3 seconds'),('Loudness','Within 1 LUFS of -14, true peak below -0.9 dBTP','Fails'),('Black frames and silence','0.25 seconds of black, 1.2 seconds of silence','Warns')]
+LIMITS=[('Small text','28 px at 1920x1080, 35 px at 1080x1920','Fails'),('Overlapping or cut-off text','Checked every 0.2 seconds, while the text is nearly still','Fails'),('Weak contrast','4.5:1, or 3:1 for very large text','Warns, and fails below 70% of the limit'),('Text that leaves too soon','0.4 seconds, plus 0.27 for each word','Warns, and fails below 60% of the limit'),('Nothing moving','1.6 seconds','Warns, and fails after 3 seconds'),('Scenes that stop like slides','Three or more longer scenes, and at least half of them stop after they arrive','Warns'),('Loudness','Within 1 LUFS of -14, true peak below -0.9 dBTP','Fails'),('Black frames and silence','0.25 seconds of black, 1.2 seconds of silence','Warns')]
 page('how-it-works/','How Claude makes a video from code | Awesome Video','How the Awesome Video skill works: a brief, a voice, still frames, motion, sound and a checker. Also what it cannot do.',f'''
 <h1>How Claude makes a video from code</h1>
 <p class="lead">A film is one web page whose picture depends only on the time. A script photographs every frame, and ffmpeg joins them with the sound.</p>
@@ -211,6 +216,10 @@ page('how-it-works/','How Claude makes a video from code | Awesome Video','How t
 <li><b>Sound.</b> Music and effects are built from marks on that timeline and mixed to -14 LUFS.</li>
 <li><b>Check.</b> The checker measures the film. Claude fixes the faults and looks again.</li>
 </ol>
+<h2>Start from your real product</h2>
+<p>Give Claude the address of a site or a local app. A script opens it in a browser and saves sharp screenshots, the logo, the colours, the type, the headings and the button labels. The film is then drawn from what is really there. It stays signed out and fills in no forms.</p>
+<h2>Cut a video of someone talking</h2>
+<p>Whisper runs on your computer and writes down each word with its time. The skill marks pauses, filler words and lines that were said twice, and gives a reason for each cut. Claude reads the list, and so can you. Then the picture and sound are cut at the same frames, and the word times are used for captions.</p>
 <h2>How an HTML animation becomes an MP4</h2>
 <p>The page can draw any moment on request, through one function called <code>seek(t)</code>. A headless browser asks for each frame in turn and takes its picture, with up to three workers sharing the frames. ffmpeg converts the colour for video and joins the pictures with the sound.</p>
 <p>So the motion must depend only on the time. Ordinary CSS transitions, <code>@keyframes</code> and timers follow the real clock, and they will not record correctly. For a final render, <code>--blur 4</code> averages four pictures for each frame, which gives motion blur like a camera shutter.</p>
@@ -234,6 +243,7 @@ FAIL  0:10.6  small-text  "script" is 26px; the minimum at this size is 28px</co
 <li>Rendering takes minutes, not seconds, because every frame is a picture.</li>
 <li>Claude can measure the sound but cannot hear it. Listen once before you post.</li>
 <li>The built-in music is simple. The skill can mix in a licensed track.</li>
+<li>Cuts to a talking video are proposals. Claude can mistake a deliberate repeat for a mistake, so read what it removed. We have tested this in English only.</li>
 <li>Voices are best in English.</li>
 </ul>
 ''',[SITE])
@@ -262,11 +272,11 @@ open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>\n' for p,d in PAGES)+'</urlset>\n')
 open('llms.txt','w').write(f'''# Awesome Video
 
-> A free, MIT licensed video skill for Claude Code. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts and edits of real footage, with voice, music and sound effects.
+> A free, MIT licensed video skill for Claude Code. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts, and edits of real footage and talking videos, with voice, music and sound effects.
 
 Install: `npx skills add awesome-video-skills/awesome-video-skills`
 
-Needs Node 20+, ffmpeg and a Chromium browser. Narration also needs uv. Tested on macOS and Linux. It does not generate realistic footage of people or places.
+Needs Node 20+, ffmpeg and a Chromium browser. Narration and cutting speech also need uv. It can capture real screens from a site or local app, and it can transcribe a talking video on your computer, propose cuts and add captions. Tested on macOS and Linux. It does not generate realistic footage of people or places.
 
 ## Pages
 

@@ -109,6 +109,10 @@ footer{background:var(--navy);color:#fff;padding:2.2rem var(--pad);display:flex;
 <li><b>Sound.</b> Music and effects are built from marks on that timeline and mixed to -14 LUFS.</li>
 <li><b>Check.</b> The checker measures the film. Claude fixes the faults and looks again.</li>
 </ol>
+<h2>Start from your real product</h2>
+<p>Give Claude the address of a site or a local app. A script opens it in a browser and saves sharp screenshots, the logo, the colours, the type, the headings and the button labels. The film is then drawn from what is really there. It stays signed out and fills in no forms.</p>
+<h2>Cut a video of someone talking</h2>
+<p>Whisper runs on your computer and writes down each word with its time. The skill marks pauses, filler words and lines that were said twice, and gives a reason for each cut. Claude reads the list, and so can you. Then the picture and sound are cut at the same frames, and the word times are used for captions.</p>
 <h2>How an HTML animation becomes an MP4</h2>
 <p>The page can draw any moment on request, through one function called <code>seek(t)</code>. A headless browser asks for each frame in turn and takes its picture, with up to three workers sharing the frames. ffmpeg converts the colour for video and joins the pictures with the sound.</p>
 <p>So the motion must depend only on the time. Ordinary CSS transitions, <code>@keyframes</code> and timers follow the real clock, and they will not record correctly. For a final render, <code>--blur 4</code> averages four pictures for each frame, which gives motion blur like a camera shutter.</p>
@@ -124,7 +128,7 @@ footer{background:var(--navy);color:#fff;padding:2.2rem var(--pad);display:flex;
 <pre><code>FAIL  0:01.0  overlap     "frame 0030 of 1029" collides with "this video."
 FAIL  0:32.3  contrast    "Free. MIT licence." has 3.0:1; it needs 4.5:1
 FAIL  0:10.6  small-text  "script" is 26px; the minimum at this size is 28px</code></pre>
-<div class="scroll"><table><thead><tr><th>It looks for</th><th>Limit</th><th>Result</th></tr></thead><tbody><tr><td>Small text</td><td>28 px at 1920x1080, 35 px at 1080x1920</td><td>Fails</td></tr><tr><td>Overlapping or cut-off text</td><td>Checked every 0.2 seconds, while the text is nearly still</td><td>Fails</td></tr><tr><td>Weak contrast</td><td>4.5:1, or 3:1 for very large text</td><td>Warns, and fails below 70% of the limit</td></tr><tr><td>Text that leaves too soon</td><td>0.4 seconds, plus 0.27 for each word</td><td>Warns, and fails below 60% of the limit</td></tr><tr><td>Nothing moving</td><td>1.6 seconds</td><td>Warns, and fails after 3 seconds</td></tr><tr><td>Loudness</td><td>Within 1 LUFS of -14, true peak below -0.9 dBTP</td><td>Fails</td></tr><tr><td>Black frames and silence</td><td>0.25 seconds of black, 1.2 seconds of silence</td><td>Warns</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>It looks for</th><th>Limit</th><th>Result</th></tr></thead><tbody><tr><td>Small text</td><td>28 px at 1920x1080, 35 px at 1080x1920</td><td>Fails</td></tr><tr><td>Overlapping or cut-off text</td><td>Checked every 0.2 seconds, while the text is nearly still</td><td>Fails</td></tr><tr><td>Weak contrast</td><td>4.5:1, or 3:1 for very large text</td><td>Warns, and fails below 70% of the limit</td></tr><tr><td>Text that leaves too soon</td><td>0.4 seconds, plus 0.27 for each word</td><td>Warns, and fails below 60% of the limit</td></tr><tr><td>Nothing moving</td><td>1.6 seconds</td><td>Warns, and fails after 3 seconds</td></tr><tr><td>Scenes that stop like slides</td><td>Three or more longer scenes, and at least half of them stop after they arrive</td><td>Warns</td></tr><tr><td>Loudness</td><td>Within 1 LUFS of -14, true peak below -0.9 dBTP</td><td>Fails</td></tr><tr><td>Black frames and silence</td><td>0.25 seconds of black, 1.2 seconds of silence</td><td>Warns</td></tr></tbody></table></div>
 <p>It cannot see text drawn on a canvas, text inside your footage, words that collide only while moving fast, or whether a claim is true. It works on films made with this skill, not on any MP4. That is why Claude also looks at a sheet of frames.</p>
 <h2>Limits</h2>
 <ul>
@@ -132,6 +136,7 @@ FAIL  0:10.6  small-text  "script" is 26px; the minimum at this size is 28px</co
 <li>Rendering takes minutes, not seconds, because every frame is a picture.</li>
 <li>Claude can measure the sound but cannot hear it. Listen once before you post.</li>
 <li>The built-in music is simple. The skill can mix in a licensed track.</li>
+<li>Cuts to a talking video are proposals. Claude can mistake a deliberate repeat for a mistake, so read what it removed. We have tested this in English only.</li>
 <li>Voices are best in English.</li>
 </ul>
 

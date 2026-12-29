@@ -1,10 +1,10 @@
 # Awesome Video
 
-> A free, MIT licensed video skill for Claude Code. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts and edits of real footage, with voice, music and sound effects.
+> A free, MIT licensed video skill for Claude Code. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts, and edits of real footage and talking videos, with voice, music and sound effects.
 
 Install: `npx skills add awesome-video-skills/awesome-video-skills`
 
-Needs Node 20+, ffmpeg and a Chromium browser. Narration also needs uv. Tested on macOS and Linux. It does not generate realistic footage of people or places.
+Needs Node 20+, ffmpeg and a Chromium browser. Narration and cutting speech also need uv. It can capture real screens from a site or local app, and it can transcribe a talking video on your computer, propose cuts and add captions. Tested on macOS and Linux. It does not generate realistic footage of people or places.
 
 ## Pages
 
