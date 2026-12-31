@@ -9,8 +9,8 @@ VERIFY='' # search engine verification <meta> tags for the home page
 REL=REPO+'/releases/download/'
 YT='https://youtu.be/DCE_Y5snzQM'
 DAY='2026-12-27'
-EDITED={'':'2026-12-29','install/':'2026-12-29','how-it-works/':'2026-12-29'} # pages changed since DAY
-NAV=[('','Home'),('install/','Install'),('examples/','Examples'),('how-it-works/','How it works'),('compare/','Compare')]
+EDITED={'':'2026-12-31','install/':'2026-12-31','how-it-works/':'2026-12-29','compare/':'2026-12-31','agents/':'2026-12-31'} # pages changed since DAY
+NAV=[('','Home'),('install/','Install'),('examples/','Examples'),('how-it-works/','How it works'),('agents/','Agents'),('compare/','Compare')]
 FILMS=[
  ('awesome-video-launch','Launch film',32,'v1.1.0/launch.mp4','launch','2026-12-27','One day, from dawn to dusk, while a single video gets made. A request is typed, a button is pressed, and everything after that is the answer. It took several rounds of review. The coffee app in it is invented and the photographs are CC0.'),
  ('solar-shadow','Solar shadow',30,'v1.0.0/solar-shadow.mp4','solar-shadow','2026-12-26','The price of solar power, told with a shadow. The length of the shadow is the price of one watt, drawn to scale from Our World in Data (CC BY 4.0). Made from one short prompt.'),
@@ -22,6 +22,8 @@ ALT={'awesome-video-launch':'The words Awesome Video behind a mountain peak at d
 GUIDE={'awesome-video-launch':('examples/launch-video/','How it was made'),'solar-shadow':('examples/csv-to-video/','From CSV to film'),'sky-pinball':('examples/sky-pinball/','With and without the skill')}
 FAQ=[
  ('Can Claude make videos?','Yes, in two ways. Claude Motion makes short animations and can export MP4, on Team and Enterprise plans. Claude Code can write a video as code, which is what Awesome Video helps it do: it plans the film, draws and renders every frame, adds voice, music and effects, and saves an MP4.'),
+ ('What is a video skill?','A folder of instructions and scripts that an agent such as Claude Code or Codex loads when you ask for a video. Awesome Video is one skill that covers motion graphics, launch videos, explainers, editing, captions, voiceover and sound.'),
+ ('Is there a video skill for Codex?','Yes, this one. Add -a codex to the install command, then ask Codex for a video. It also works in Cursor.'),
  ('Is this for making videos or watching them?','Making them. It can also cut, reframe, grade and caption footage that you already have.'),
  ('Can Claude edit a video of me talking?','Yes. The skill transcribes the clip on your computer and proposes which pauses, filler words and false starts to cut. You can change the list. Then it cuts the picture and sound together and adds captions. It is tested in English only.'),
  ('Can it use my real website or app?','Yes. Give it the address of a public page or an app running on your computer. It captures the real screens, colours, type and wording. It does not sign in or fill in forms.'),
@@ -93,7 +95,7 @@ def page(path,title,desc,body,ld,js='',card='',alt='The words Awesome Video behi
     if path=='404.html': PAGES.pop(); return open(path,'w',encoding='utf8').write(out.replace(f'<link rel="canonical" href="{url}">','<meta name="robots" content="noindex">'))
     os.makedirs(path or '.',exist_ok=True); open((path or './')+'index.html','w',encoding='utf8').write(out)
 SITE={'@type':'WebSite','@id':BASE+'#site','url':BASE,'name':'Awesome Video','description':'A free video skill for Claude Code'}
-APP={'@type':'SoftwareApplication','name':'Awesome Video','alternateName':'awesome-video-skills','applicationCategory':'MultimediaApplication','operatingSystem':'macOS, Linux','description':'A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.','url':BASE,'downloadUrl':REPO,'license':'https://opensource.org/licenses/MIT','softwareVersion':'1.2.0','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
+APP={'@type':'SoftwareApplication','name':'Awesome Video','alternateName':['awesome-video-skills','Awesome Video Skills for Claude'],'applicationCategory':'MultimediaApplication','operatingSystem':'macOS, Linux','description':'A free, open-source video skill for Claude Code. It makes finished MP4 videos from code, on your own computer.','url':BASE,'downloadUrl':REPO,'license':'https://opensource.org/licenses/MIT','softwareVersion':'1.2.0','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}}
 CMD=cmd('npx skills add awesome-video-skills/awesome-video-skills')
 FILM,FJS=src('film.html').split('<!--js-->')
 SCENES=[('Dot',0,2.5,'#0e1036','#fff',"""// a real fall: less height after each bounce
@@ -144,10 +146,10 @@ s.sfx('pop', .1 + i * .09, { note: 62, gain: .8 });""")]
 import re
 def paint(c): return re.sub(r"(//[^\n]*)",r"<b>\1</b>",e(c).replace('&#x27;',"'"))
 BITS=json.dumps([paint(x[5]) for x in SCENES],ensure_ascii=False).replace('</','<\\/')
-page('','Awesome Video: a video skill for Claude Code','Make videos with Claude. Awesome Video is a free skill that turns a request into a finished MP4 with motion design, voice, music and sound, on your own computer.',f'''
+page('','Video skills for Claude, Codex and other agents | Awesome Video','Free, open-source video skills for Claude Code, Codex and Cursor. Awesome Video turns a request into a finished MP4 with motion design, voice, music and sound, on your own computer.',f'''
 <div class="top">
 <div class="open"><div><h1>Make videos with Claude</h1>
-<p>Awesome Video is a free video skill for Claude Code. Ask for a launch film, an explainer or a short, and get a finished MP4 with voice, music and sound.</p>
+<p>Awesome Video gives Claude Code, Codex and other agents video skills, free and in one install. Ask for a launch film, an explainer or a short, and get a finished MP4 with voice, music and sound.</p>
 {CMD}</div>
 <div class="film" role="img" aria-label="One dot, a 30 second film drawn live in your browser">{FILM}</div></div>
 <div class="time"><button class="play" type="button">Play</button><div class="clips">{''.join(f'<button type="button" data-at="{x[1]}" style="--d:{x[2]};--c:{x[3]};--i:{x[4]}" aria-label="{x[0]}">{x[0]}</button> ' for x in SCENES)}<i class="head"></i></div></div>
@@ -172,11 +174,11 @@ page('','Awesome Video: a video skill for Claude Code','Make videos with Claude.
 <pre><code>0:01.0  overlap     "frame 0030 of 1029" collides with "this video."
 0:32.3  contrast    "Free. MIT licence." has 3.0:1; it needs 4.5:1
 0:10.6  small text  "script" is 26px; the minimum at this size is 28px</code></pre></section>
-<section class="plain"><h2>Questions</h2>
+<section class="plain"><h2>Questions about video skills</h2>
 <dl class="faq">{''.join(f'<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>' for q,a in FAQ)}</dl></section>
 ''',[SITE,APP,{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ]}],f'<script type="application/json" id="bits">{BITS}</script><script>{FJS}</script><script>{src("home.js")}</script>')
-page('install/','Install the video skill for Claude Code | Awesome Video','Install Awesome Video in Claude Code with one command. No account with us and no API key. Requirements, your first video and a local voice.',f'''
-<h1>Install the video skill for Claude Code</h1>
+page('install/','Install video skills for Claude Code | Awesome Video','Install Awesome Video in Claude Code with one command. No account with us and no API key. Requirements, your first video and a local voice.',f'''
+<h1>Install the video skills for Claude Code</h1>
 <p class="lead">One command adds it. There is no account, no API key and no watermark.</p>
 {CMD}
 <p>Or use the plugin commands inside Claude Code:</p>
@@ -194,7 +196,7 @@ page('install/','Install the video skill for Claude Code | Awesome Video','Insta
 <ul><li>Make a 15 second video that introduces this project. Show me a few still frames before you animate it.</li></ul>
 <p>Claude writes a brief, shows stills, animates them, builds the sound and checks the result. You get an MP4 in the project's build folder. To see a whole film taken apart, read <a href="/examples/launch-video/">how our launch video was made</a>.</p>
 <h2>Which computers and agents</h2>
-<p>It is tested on macOS and Linux. Windows should work but has not been tested yet. It is built for Claude Code and uses the open <a href="https://agentskills.io">Agent Skills</a> format. It also works in Codex and Cursor. If something breaks, <a href="{REPO}/issues">open an issue</a>.</p>
+<p>It is tested on macOS and Linux. Windows should work but has not been tested yet. It is built for Claude Code and uses the open <a href="https://agentskills.io">Agent Skills</a> format. It also works in Codex and Cursor; see <a href="/agents/">video skills for Codex and other agents</a>. If something breaks, <a href="{REPO}/issues">open an issue</a>.</p>
 <h2>Use it without an agent</h2>
 <pre><code>git clone {REPO} &amp;&amp; cd awesome-video-skills
 node skills/awesome-video/scripts/new.mjs my-video --format vertical
@@ -204,6 +206,24 @@ page('examples/','Videos made with Claude Code: five examples with source | Awes
 <h1>Videos made with Claude Code</h1>
 <p class="lead">Every film here is code. Play it, then open its source to see how it was made.</p>
 <div class="films">'''+''.join(f'<div class="card{" tall" if f[0]=="sky-pinball" else ""}">{clip(f)}<h2>{f[1]}</h2><p>{e(f[6])}</p>{links(f).replace("<p>","<p>"+(guide(f)+" &nbsp; " if guide(f) else ""))}</div>\n' for f in [FILMS[0],FILMS[4],FILMS[1],FILMS[2],FILMS[3]])+'</div>',[SITE]+[vobj(f) for f in FILMS if f[0] not in GUIDE])
+AGENTS=[('Codex','codex','Works'),('Cursor','cursor','Works'),('Gemini CLI','gemini-cli','Install only'),('GitHub Copilot','github-copilot','Install only'),('OpenCode','opencode','Install only'),('Windsurf','windsurf','Install only')]
+page('agents/','Video skills for Codex, Cursor and other agents | Awesome Video','Install a free video skill in Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode or Windsurf. Commands, what we tested, and how to ask for a first video.',f'''
+<h1>Video skills for Codex, Cursor and other agents</h1>
+<p class="lead">Awesome Video is built for Claude Code, but it is an ordinary Agent Skill: a <code>SKILL.md</code> file, some references and some scripts. Other coding agents can use it too.</p>
+<h2>Install it in Codex</h2>
+{cmd('npx skills add awesome-video-skills/awesome-video-skills -a codex')}
+<p>Run it in your project. The skill goes into <code>.agents/skills/awesome-video</code>. Then open Codex in the same folder and ask:</p>
+<blockquote>Make a 15 second video that introduces this project. Show me a few still frames before you animate it.</blockquote>
+<h2>Install it in another agent</h2>
+<p>Use the same command and change the name at the end.</p>
+{table(('Agent','End the command with','Tested'),[(n,f'<code>-a {a}</code>',t) for n,a,t in AGENTS])}
+<p>“Install only” means that the command puts the skill in the right folder, but we have not made a film with that agent yet. If you try one, <a href="{REPO}/issues">tell us how it went</a>.</p>
+<h2>What the agent must be able to do</h2>
+<ul><li>Run commands on your computer, because Node, ffmpeg and a Chromium browser do the rendering.</li><li>Look at pictures, because it checks still frames and a contact sheet before it finishes.</li></ul>
+<p>The full list of requirements is on the <a href="/install/">install page</a>. For Claude Code, use the command there.</p>
+<h2>Does the agent change the result?</h2>
+<p>The engine, sound tools and checker are the same everywhere. The idea, the drawing and the writing come from the model, so expect those to differ. All the <a href="/examples/">films on this site</a> were made with Claude.</p>
+''',[SITE])
 LIMITS=[('Small text','28 px at 1920x1080, 35 px at 1080x1920','Fails'),('Overlapping or cut-off text','Checked every 0.2 seconds, while the text is nearly still','Fails'),('Weak contrast','4.5:1, or 3:1 for very large text','Warns, and fails below 70% of the limit'),('Text that leaves too soon','0.4 seconds, plus 0.27 for each word','Warns, and fails below 60% of the limit'),('Nothing moving','1.6 seconds','Warns, and fails after 3 seconds'),('Scenes that stop like slides','Three or more longer scenes, and at least half of them stop after they arrive','Warns'),('Loudness','Within 1 LUFS of -14, true peak below -0.9 dBTP','Fails'),('Black frames and silence','0.25 seconds of black, 1.2 seconds of silence','Warns')]
 page('how-it-works/','How Claude makes a video from code | Awesome Video','How the Awesome Video skill works: a brief, a voice, still frames, motion, sound and a checker. Also what it cannot do.',f'''
 <h1>How Claude makes a video from code</h1>
@@ -253,8 +273,8 @@ rows=[('Awesome Video','A skill for Claude Code that covers the whole job, from 
 ('<a href="https://github.com/motion-canvas/motion-canvas">Motion Canvas</a>','Hand-coded animation with a live editor','TypeScript','MIT'),
 ('<a href="https://github.com/ManimCommunity/manim">Manim</a>','Mathematics','Python','MIT'),
 ('<a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion">Claude Motion</a>','Short animations made inside Claude, with no code to manage','Nothing','Part of Team and Enterprise plans')]
-page('compare/','Make videos with Claude Code: HyperFrames, Remotion and others compared','Ways to make videos with Claude Code: Awesome Video, HyperFrames, Remotion, Motion Canvas, Manim and Claude Motion. What each is best for, and its licence.',f'''
-<h1>Ways to make videos with Claude Code</h1>
+page('compare/','Video skills and tools for Claude Code, compared | Awesome Video','Ways to make videos with Claude Code: Awesome Video, HyperFrames, Remotion, Motion Canvas, Manim and Claude Motion. What each is best for, and its licence.',f'''
+<h1>Video skills and tools for Claude Code, compared</h1>
 <p class="lead">Awesome Video is one option, and it is a new project. These others are good, and some will suit you better.</p>
 <div class="scroll"><table><thead><tr><th>Tool</th><th>Best for</th><th>You write</th><th>Licence</th></tr></thead><tbody>{''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)}</tbody></table></div>
 <h2>Choose Awesome Video if</h2>
@@ -272,7 +292,7 @@ open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>\n' for p,d in PAGES)+'</urlset>\n')
 open('llms.txt','w').write(f'''# Awesome Video
 
-> A free, MIT licensed video skill for Claude Code. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts, and edits of real footage and talking videos, with voice, music and sound effects.
+> A free, MIT licensed video skill for Claude Code, Codex, Cursor and other coding agents. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts, and edits of real footage and talking videos, with voice, music and sound effects.
 
 Install: `npx skills add awesome-video-skills/awesome-video-skills`
 
@@ -282,6 +302,7 @@ Needs Node 20+, ffmpeg and a Chromium browser. Narration and cutting speech also
 
 - [Home]({BASE}): what it is, example requests and common questions
 - [Install]({BASE}install/): commands, requirements and a first video
+- [Codex, Cursor and other agents]({BASE}agents/): install commands and what was tested
 - [Examples]({BASE}examples/): five films with full source
 - [How it works]({BASE}how-it-works/): the method, the engine, the checker and the limits
 - [Compare]({BASE}compare/): HyperFrames, Remotion, Motion Canvas, Manim and Claude Motion

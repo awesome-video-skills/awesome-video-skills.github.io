@@ -1,6 +1,6 @@
 # Awesome Video
 
-> A free, MIT licensed video skill for Claude Code. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts, and edits of real footage and talking videos, with voice, music and sound effects.
+> A free, MIT licensed video skill for Claude Code, Codex, Cursor and other coding agents. It makes finished MP4 videos from code, on your own computer: launch films, explainers, product demos, shorts, and edits of real footage and talking videos, with voice, music and sound effects.
 
 Install: `npx skills add awesome-video-skills/awesome-video-skills`
 
@@ -10,6 +10,7 @@ Needs Node 20+, ffmpeg and a Chromium browser. Narration and cutting speech also
 
 - [Home](https://awesome-video-skills.github.io/): what it is, example requests and common questions
 - [Install](https://awesome-video-skills.github.io/install/): commands, requirements and a first video
+- [Codex, Cursor and other agents](https://awesome-video-skills.github.io/agents/): install commands and what was tested
 - [Examples](https://awesome-video-skills.github.io/examples/): five films with full source
 - [How it works](https://awesome-video-skills.github.io/how-it-works/): the method, the engine, the checker and the limits
 - [Compare](https://awesome-video-skills.github.io/compare/): HyperFrames, Remotion, Motion Canvas, Manim and Claude Motion
